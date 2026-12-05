@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="digital_eyebrow">Digital</string>
+    <string name="digital_title">Helpers for the big day</string>
+    <string name="digital_subtitle">Web apps to sort out the party, right here</string>
+    <string name="section_helpers">Party helpers</string>
+    <string name="players_range">%1$d–%2$d players · one device</string>
+    <string name="by_author">By %1$s</string>
+    <string name="play">Open</string>
+    <string name="back">Back</string>
+    <string name="close">Close</string>
+    <string name="open_in_new_tab">Open in new tab</string>
+    <string name="loading_game">Opening…</string>
+    <string name="error_title">Can’t reach it</string>
+    <string name="error_body">These helpers run online. Check your connection and try again.</string>
+    <string name="retry">Try again</string>
+    <string name="not_found_title">Not found</string>
+    <string name="credit">Web apps from pedrovicente.pt/friend-apps</string>
+</resources>

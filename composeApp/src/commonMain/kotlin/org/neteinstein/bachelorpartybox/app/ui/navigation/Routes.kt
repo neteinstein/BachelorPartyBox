@@ -2,9 +2,19 @@ package org.neteinstein.bachelorpartybox.app.ui.navigation
 
 import kotlinx.serialization.Serializable
 
-/** The start destination: the game catalog. */
+/** The start destination and the "In person" tab: the game catalog. */
 @Serializable
 data object InPersonRoute
+
+/** The "Digital" tab: web helpers for the party (Quites). */
+@Serializable
+data object DigitalRoute
+
+/** A web helper from the Digital tab, open in the in-app web view. */
+@Serializable
+data class PlayerRoute(
+    val id: String,
+)
 
 @Serializable
 data object SettingsRoute

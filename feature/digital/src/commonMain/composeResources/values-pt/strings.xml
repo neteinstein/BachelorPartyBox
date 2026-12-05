@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="digital_eyebrow">Digital</string>
+    <string name="digital_title">Ajudas para o grande dia</string>
+    <string name="digital_subtitle">Apps web para organizar a festa, aqui mesmo</string>
+    <string name="section_helpers">Ajudas para a festa</string>
+    <string name="players_range">%1$d–%2$d jogadores · um dispositivo</string>
+    <string name="by_author">De %1$s</string>
+    <string name="play">Abrir</string>
+    <string name="back">Voltar</string>
+    <string name="close">Fechar</string>
+    <string name="open_in_new_tab">Abrir num novo separador</string>
+    <string name="loading_game">A abrir…</string>
+    <string name="error_title">Não foi possível abrir</string>
+    <string name="error_body">Estas ajudas funcionam online. Verifica a ligação e tenta outra vez.</string>
+    <string name="retry">Tentar outra vez</string>
+    <string name="not_found_title">Não encontrado</string>
+    <string name="credit">Apps web de pedrovicente.pt/friend-apps</string>
+</resources>

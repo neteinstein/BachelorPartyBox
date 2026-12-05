@@ -14,10 +14,19 @@ kotlin {
 
     android {
         namespace = "org.neteinstein.bachelorpartybox.app"
-        compileSdk =
-            libs.versions.android.compileSdk
-                .get()
-                .toInt()
+        compileSdk {
+            version =
+                release(
+                    libs.versions.android.compileSdk
+                        .get()
+                        .toInt(),
+                ) {
+                    minorApiLevel =
+                        libs.versions.android.compileSdkMinor
+                            .get()
+                            .toInt()
+                }
+        }
         minSdk =
             libs.versions.android.minSdk
                 .get()
@@ -46,6 +55,7 @@ kotlin {
             implementation(projects.core.model)
             implementation(projects.core.designsystem)
             implementation(projects.feature.inperson)
+            implementation(projects.feature.digital)
             implementation(projects.feature.settings)
 
             implementation(libs.androidx.lifecycle.viewmodel.compose)

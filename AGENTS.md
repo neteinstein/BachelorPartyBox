@@ -5,7 +5,7 @@ Guidance for coding agents (and humans) working in this repository. Read it befo
 Bachelor Party Box is the bachelor-party sibling of [GameBox](https://github.com/neteinstein/GameBox), and is modelled on it: same stack, same module layout, same conventions and CI.
 
 - **What it holds:** the 39 physical games of the "Bachelor Parties" category of <https://www.pedrovicente.pt/games> (the one category GameBox leaves out), rendered natively (searchable, filterable, offline). That site is built from the repository `neteinstein/neteinstein.org`.
-- **In person only, for now.** There are no digital (web view) games. GameBox has them in `core/webview` and `feature/digital`; copy from there if they are ever wanted here.
+- **Two tabs, as in GameBox:** *In person* (the catalog above) and *Digital*. The Digital tab holds web helpers for the party, not games, embedded in a web view. For now it has one: **Quites** by Tiago Bahia (<https://tnbahia.github.io/quites/>, a bill splitter), taken from <https://www.pedrovicente.pt/friend-apps>. Don't add GameBox's digital games (Pensatempo and the rest) here: the owner wants only party helpers.
 
 It ships on Android, iOS and the web (a wasm PWA), in English and Portuguese.
 
@@ -15,16 +15,18 @@ It ships on Android, iOS and the web (a wasm PWA), in English and Portuguese.
 - MVVM: ViewModels (`org.jetbrains.androidx.lifecycle`) expose `StateFlow<XxxUiState>`, and Coroutines do the work.
 - Koin 4 for DI, navigation-compose (JetBrains) with type-safe `@Serializable` routes, and shared-element transitions.
 - kotlinx.serialization for the bundled catalog, Coil 3 + Ktor for remote illustrations, and multiplatform-settings for the theme preference.
-- Gradle Kotlin DSL with **all versions in `gradle/libs.versions.toml`**. AGP 9, compile/target SDK 37, minSdk 32.
+- Gradle Kotlin DSL with **all versions in `gradle/libs.versions.toml`**. AGP 9, compileSdk 37.1 (Compose 1.13 needs the minor release), targetSdk 37, minSdk 32.
 - Tests use `kotlin.test` + kotlinx-coroutines-test in `commonTest`, run on the JVM. Coverage uses Kover; lint uses ktlint with Compose rules plus Android Lint.
 
 ## Module layout (and why)
 
 ```
-core/model         Pure Kotlin domain models (InPersonGame, GameFilter, FilterOptions, ThemeMode…). No Compose, ever.
-core/designsystem  Theme (light/dark, one "world"), fonts, motion tokens, shared composables.
+core/model         Pure Kotlin domain models (InPersonGame, DigitalGame, GameFilter, FilterOptions, ThemeMode…). No Compose, ever.
+core/designsystem  Theme (light/dark, two "worlds"), fonts, motion tokens, shared composables.
+core/webview       GameWebView: expect/actual embedded browser (Android WebView, iOS WKWebView, iframe on wasm).
 feature/inperson   The game catalog: domain/ (repo interface, use cases), data/ (bundled JSON), ui/.
                    Its home screen is the app's start screen.
+feature/digital    The Digital tab: the web-helper catalog (DigitalGameCatalog.kt, in code) and the full-screen player.
 feature/settings   Settings (gear on the start screen): theme, in-app language, About. domain/ + data/ own the
                    persisted theme and language preferences (multiplatform-settings).
 composeApp         App shell: App(), navigation, di/AppModule.kt, di/InitKoin.kt, AppLanguageProvider.
@@ -41,13 +43,15 @@ Why it is split this way:
 
 ## Screens
 
-There are three, in `composeApp/.../navigation`:
+There are five, in `composeApp/.../navigation`. `AppNavHost` wraps them in a bottom bar with two tabs (💍 In person, 📱 Digital) that shows only on the two tab roots; each tab keeps its own back stack (`saveState`/`restoreState`).
 
 | Route | Screen | What it shows |
 | --- | --- | --- |
 | `InPersonRoute` (start) | `feature/inperson/ui/screens/home` | Every game, with search, the filter chips, "Surprise me" and the Settings gear |
 | `InPersonGameRoute(id)` | `feature/inperson/ui/screens/detail` | One game: facts, materials to tick off, setup, rules, variations, original video |
 | `SettingsRoute` | `feature/settings/ui/screens` | Theme, in-app language, About |
+| `DigitalRoute` (tab) | `feature/digital/ui/screens/list` | The party helpers (today only Quites), with author and an Open button |
+| `PlayerRoute(id)` | `feature/digital/ui/screens/player` | The helper full screen in `GameWebView`, with a close handle and an offline error state |
 
 Things that differ from GameBox, on purpose:
 - **No category screens.** The catalog has one category, so the start screen lists its games directly. `Category` stays in the model (the detail screen shows its emoji and short title), and the code still copes with several.
@@ -80,7 +84,7 @@ Things that differ from GameBox, on purpose:
 ### Strings and UI
 - User-visible text goes in each module's `composeResources/values/strings.xml` **and** `values-pt/strings.xml`. Never hardcode it.
 - Apostrophes: write `’` (typographic). Compose resources do **not** unescape `\'`, so it would show literally.
-- The theme is light and dark, with one world (`World.IN_PERSON`, coral → tangerine). `World` stays an enum so a second section can get its own accent. Take colours from `BachelorPartyBoxTheme.world(...)` / `MaterialTheme`, never literals in feature code.
+- The theme is light and dark, with two worlds: `World.IN_PERSON` (coral → tangerine) and `World.DIGITAL` (indigo → teal). Take colours from `BachelorPartyBoxTheme.world(...)` / `MaterialTheme`, never literals in feature code.
 - Layout is edge to edge. Headers pad with `WindowInsets.safeDrawing`, and lists pad the navigation bar.
 
 ## Source content (authoritative — do not invent)

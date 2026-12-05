@@ -23,6 +23,8 @@ ktlint = "1.8.0"
 compose-rules = "0.6.10"
 
 android-compileSdk = "37"
+# Compose 1.13 (androidx) needs the 37.1 minor release of the Android APIs.
+android-compileSdkMinor = "1"
 android-targetSdk = "37"
 # Five below the target: Android 12L+. Keeps edge-to-edge, splash screen and themed-icon APIs
 # available without compat branches.

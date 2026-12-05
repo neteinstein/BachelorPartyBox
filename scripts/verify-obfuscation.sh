@@ -23,6 +23,7 @@ readonly PRESENT_CLASSES=(
     "org.neteinstein.bachelorpartybox.feature.inperson.data.CatalogDto\$\$serializer"
     "org.neteinstein.bachelorpartybox.feature.inperson.data.GameDto\$\$serializer"
     "org.neteinstein.bachelorpartybox.app.ui.navigation.InPersonGameRoute\$\$serializer"
+    "org.neteinstein.bachelorpartybox.app.ui.navigation.PlayerRoute\$\$serializer"
 )
 
 failures=0
