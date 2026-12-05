@@ -7,9 +7,9 @@
 
 It runs on Android, iOS and the web (an installable PWA at <https://batchelorpartybox.pedrovicente.pt>), in English and Portuguese, in light and dark themes.
 
-| Games | Filtered | Game | Rules | Settings |
-| --- | --- | --- | --- | --- |
-| ![](docs/screenshots/home-light.png) | ![](docs/screenshots/filtered.png) | ![](docs/screenshots/detail.png) | ![](docs/screenshots/detail-rules.png) | ![](docs/screenshots/settings-dark-pt.png) |
+| Start | Games | Filtered | Game | Rules | Settings |
+| --- | --- | --- | --- | --- | --- |
+| ![](docs/screenshots/start.png) | ![](docs/screenshots/home-light.png) | ![](docs/screenshots/filtered.png) | ![](docs/screenshots/detail.png) | ![](docs/screenshots/detail-rules.png) | ![](docs/screenshots/settings-dark-pt.png) |
 
 ## How it's built
 
