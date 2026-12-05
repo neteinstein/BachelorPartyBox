@@ -33,24 +33,34 @@ const { chromium } = require('playwright');
   };
   // The header is taller on a phone, where its title wraps onto two lines.
   const narrow = w < 600;
+  // The start screen offers two cards: In person (top, or left when wide) and Digital.
+  const inPerson = async () => {
+    await home();
+    await page.mouse.click(narrow ? w / 2 : w * 0.29, narrow ? 380 : h * 0.56);
+    await page.waitForTimeout(2500);
+  };
   const chipsY = narrow ? 340 : 272;
   const searchY = narrow ? 246 : 179;
   const firstGameY = narrow ? 520 : 430;
   await home();
+  await shot('0-start', 0);
+  await inPerson();
   await shot('1-home', 0);
   await page.mouse.click(185, chipsY); // second filter chip ("Outdoors")
   await page.mouse.move(w / 2, 90); // off the chips, so none is drawn hovered
   await shot('2-filtered');
   await page.mouse.click(w * 0.45, searchY); // search field
+  await page.waitForTimeout(500); // let the field take focus before typing
   await page.keyboard.type('zzz');
   await shot('3-empty');
-  await home();
+  await inPerson();
   await page.mouse.click(150, firstGameY); // first game
   await shot('4-detail', 3000);
   await page.mouse.wheel(0, h * 0.8);
   await shot('5-detail-scrolled');
   await home();
-  await page.mouse.click(w - 34, 30); // settings gear, top right of the header
+  // Settings gear, top right of the start screen, whose content is at most 1100 wide and centred.
+  await page.mouse.click((w + Math.min(w, 1100)) / 2 - 42, 34);
   await shot('6-settings');
   await browser.close();
 })();

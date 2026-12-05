@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Bachelor Party Box</string>
+    <string name="greeting">The big send-off, sorted.</string>
+    <string name="tagline">Games to play together, and helpers to organise the party.</string>
+    <string name="inperson_eyebrow">In person</string>
+    <string name="inperson_title">Party games</string>
+    <string name="inperson_body">%1$d games for bachelor and bachelorette parties</string>
+    <string name="digital_eyebrow">Digital</string>
+    <string name="digital_title">Party helpers</string>
+    <plurals name="digital_body">
+        <item quantity="one">%1$d web app to sort out the party</item>
+        <item quantity="other">%1$d web apps to sort out the party</item>
+    </plurals>
+    <string name="settings">Settings</string>
+</resources>

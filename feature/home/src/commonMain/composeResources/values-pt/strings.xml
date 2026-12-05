@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Bachelor Party Box</string>
+    <string name="greeting">A despedida, resolvida.</string>
+    <string name="tagline">Jogos para jogar em grupo e ajudas para organizar a festa.</string>
+    <string name="inperson_eyebrow">Presencial</string>
+    <string name="inperson_title">Jogos de grupo</string>
+    <string name="inperson_body">%1$d jogos para despedidas de solteiro e de solteira</string>
+    <string name="digital_eyebrow">Digital</string>
+    <string name="digital_title">Ajudas para a festa</string>
+    <plurals name="digital_body">
+        <item quantity="one">%1$d app web para organizar a festa</item>
+        <item quantity="other">%1$d apps web para organizar a festa</item>
+    </plurals>
+    <string name="settings">Definições</string>
+</resources>

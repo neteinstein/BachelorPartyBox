@@ -22,6 +22,7 @@ import org.koin.compose.viewmodel.koinViewModel
 import org.neteinstein.bachelorpartybox.core.designsystem.components.WorldHeader
 import org.neteinstein.bachelorpartybox.core.designsystem.components.fullBleed
 import org.neteinstein.bachelorpartybox.core.designsystem.components.staggeredEntrance
+import org.neteinstein.bachelorpartybox.core.designsystem.motion.sharedBoundsIfAvailable
 import org.neteinstein.bachelorpartybox.core.designsystem.theme.BachelorPartyBoxTheme
 import org.neteinstein.bachelorpartybox.core.designsystem.theme.World
 import org.neteinstein.bachelorpartybox.core.model.DigitalGame
@@ -36,6 +37,9 @@ import org.neteinstein.bachelorpartybox.feature.digital.resources.section_helper
 import org.neteinstein.bachelorpartybox.feature.digital.ui.components.DigitalGameCard
 import org.neteinstein.bachelorpartybox.feature.digital.ui.components.UniformCardGrid
 import org.neteinstein.bachelorpartybox.feature.digital.ui.components.fullSpan
+
+/** Same key as the Digital card on the start screen (feature:home): the card grows into this header. */
+const val DIGITAL_WORLD_KEY = "world-DIGITAL"
 
 private val GridPadding = 16.dp
 
@@ -76,7 +80,7 @@ fun DigitalGamesContent(
                 subtitle = stringResource(Res.string.digital_subtitle),
                 onBack = onBack,
                 backLabel = stringResource(Res.string.back),
-                modifier = Modifier.fullSpan().fullBleed(GridPadding),
+                modifier = Modifier.fullSpan().fullBleed(GridPadding).sharedBoundsIfAvailable(DIGITAL_WORLD_KEY),
             )
             var index = 0
             state.sections.forEach { (section, games) ->

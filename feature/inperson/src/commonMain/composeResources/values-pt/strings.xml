@@ -1,9 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Bachelor Party Box</string>
     <string name="home_title">Jogos para a grande despedida</string>
     <string name="home_subtitle">%1$d jogos para despedidas de solteiro e de solteira, de pedrovicente.pt</string>
-    <string name="settings">Definições</string>
     <string name="search_hint">Pesquisa um jogo ou um material…</string>
     <string name="search_clear">Limpar pesquisa</string>
     <string name="back">Voltar</string>
