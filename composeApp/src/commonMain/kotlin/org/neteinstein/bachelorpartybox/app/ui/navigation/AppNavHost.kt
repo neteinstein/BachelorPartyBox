@@ -25,6 +25,8 @@ import org.neteinstein.bachelorpartybox.core.designsystem.motion.Motion
 import org.neteinstein.bachelorpartybox.feature.inperson.ui.screens.detail.GameDetailScreen
 import org.neteinstein.bachelorpartybox.feature.inperson.ui.screens.home.InPersonHomeScreen
 import org.neteinstein.bachelorpartybox.feature.settings.ui.screens.SettingsScreen
+import org.neteinstein.bachelorpartybox.feature.virtual.ui.screens.list.VirtualToolsScreen
+import org.neteinstein.bachelorpartybox.feature.virtual.ui.screens.tool.ToolScreen
 
 private typealias Enter = AnimatedContentTransitionScope<NavBackStackEntry>.() -> EnterTransition
 private typealias Exit = AnimatedContentTransitionScope<NavBackStackEntry>.() -> ExitTransition
@@ -55,6 +57,23 @@ fun AppNavHost(
                         InPersonHomeScreen(
                             onOpenSettings = { navController.navigate(SettingsRoute) },
                             onOpenGame = { navController.navigate(InPersonGameRoute(it)) },
+                            onOpenVirtual = { navController.navigate(VirtualRoute) },
+                        )
+                    }
+                }
+                composable<VirtualRoute> {
+                    Scoped {
+                        VirtualToolsScreen(
+                            onBack = navController::popBackStack,
+                            onOpenTool = { navController.navigate(VirtualToolRoute(it)) },
+                        )
+                    }
+                }
+                composable<VirtualToolRoute> { entry ->
+                    Scoped {
+                        ToolScreen(
+                            toolId = entry.toRoute<VirtualToolRoute>().id,
+                            onClose = navController::popBackStack,
                         )
                     }
                 }

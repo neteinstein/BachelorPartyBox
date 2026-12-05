@@ -47,6 +47,7 @@ kotlin {
             implementation(projects.core.designsystem)
             implementation(projects.feature.inperson)
             implementation(projects.feature.settings)
+            implementation(projects.feature.virtual)
 
             implementation(libs.androidx.lifecycle.viewmodel.compose)
             implementation(libs.androidx.lifecycle.runtime.compose)

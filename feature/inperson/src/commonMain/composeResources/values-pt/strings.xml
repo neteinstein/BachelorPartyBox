@@ -37,4 +37,7 @@
     <string name="watch_video">Ver vídeo original · %1$s</string>
     <string name="another_game">Outro jogo</string>
     <string name="source_credit">Do guia de jogos de grupo de pedrovicente.pt</string>
+    <string name="virtual_banner_eyebrow">Virtual</string>
+    <string name="virtual_banner_title">Dividir a conta</string>
+    <string name="virtual_banner_body">O Quites calcula quem paga a quem, aqui mesmo na app</string>
 </resources>

@@ -40,6 +40,7 @@ dependencies {
     kover(projects.core.model)
     kover(projects.feature.inperson)
     kover(projects.feature.settings)
+    kover(projects.feature.virtual)
     kover(projects.composeApp)
 }
 

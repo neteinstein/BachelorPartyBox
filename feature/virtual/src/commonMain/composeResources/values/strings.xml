@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="virtual_eyebrow">Virtual</string>
+    <string name="virtual_title">Handy tools for the party</string>
+    <string name="virtual_subtitle">Web apps that open right here, made by other people</string>
+    <string name="open_tool">Open</string>
+    <string name="made_by">By %1$s</string>
+    <string name="page_language">The tool itself is in %1$s</string>
+    <string name="language_en">English</string>
+    <string name="language_pt">Portuguese</string>
+    <string name="back">Back</string>
+    <string name="close">Close</string>
+    <string name="open_in_browser">Open in browser</string>
+    <string name="open_in_new_tab">Open in new tab</string>
+    <string name="loading_tool">Opening %1$s…</string>
+    <string name="error_title">Can’t reach this tool</string>
+    <string name="error_body">It runs online. Check your connection and try again.</string>
+    <string name="retry">Try again</string>
+    <string name="not_found_title">Tool not found</string>
+    <string name="credit">These tools are independent projects, not part of Bachelor Party Box. Your data stays in the tool, on this device.</string>
+</resources>

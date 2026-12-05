@@ -5,7 +5,7 @@ Guidance for coding agents (and humans) working in this repository. Read it befo
 Bachelor Party Box is the bachelor-party sibling of [GameBox](https://github.com/neteinstein/GameBox), and is modelled on it: same stack, same module layout, same conventions and CI.
 
 - **What it holds:** the 39 physical games of the "Bachelor Parties" category of <https://www.pedrovicente.pt/games> (the one category GameBox leaves out), rendered natively (searchable, filterable, offline). That site is built from the repository `neteinstein/neteinstein.org`.
-- **In person only, for now.** There are no digital (web view) games. GameBox has them in `core/webview` and `feature/digital`; copy from there if they are ever wanted here.
+- **Plus a Virtual section:** web apps opened inside the app's web view, the counterpart of GameBox's "Digital" world. Its one entry today is **Quites** (<https://tnbahia.github.io/quites/>), a bill-splitting calculator by Tiago Bahia. It is a tool, not a game: don't call it one in copy. `core/webview` and `feature/virtual` were brought over from GameBox's `core/webview` and `feature/digital`.
 
 It ships on Android, iOS and the web (a wasm PWA), in English and Portuguese.
 
@@ -22,11 +22,14 @@ It ships on Android, iOS and the web (a wasm PWA), in English and Portuguese.
 
 ```
 core/model         Pure Kotlin domain models (InPersonGame, GameFilter, FilterOptions, ThemeMode…). No Compose, ever.
-core/designsystem  Theme (light/dark, one "world"), fonts, motion tokens, shared composables.
+core/designsystem  Theme (light/dark, two "worlds"), fonts, motion tokens, shared composables.
+core/webview       expect/actual WebPage: Android WebView, iOS WKWebView, web <iframe> overlay.
 feature/inperson   The game catalog: domain/ (repo interface, use cases), data/ (bundled JSON), ui/.
                    Its home screen is the app's start screen.
 feature/settings   Settings (gear on the start screen): theme, in-app language, About. domain/ + data/ own the
                    persisted theme and language preferences (multiplatform-settings).
+feature/virtual    The Virtual section: domain/ (repo interface, use cases), data/ (the tool list, in code),
+                   ui/ (list screen + tool screen hosting the page in core/webview).
 composeApp         App shell: App(), navigation, di/AppModule.kt, di/InitKoin.kt, AppLanguageProvider.
                    Also builds the iOS framework "ComposeApp".
 androidApp         com.android.application: manifest, MainActivity, BachelorPartyBoxApplication, R8 rules.
@@ -37,19 +40,22 @@ iosApp             Hand-authored Xcode project + SwiftUI entry point.
 Why it is split this way:
 - **AGP 9 forbids** applying `org.jetbrains.kotlin.multiplatform` and `com.android.application` to the same module. Shared code therefore lives in KMP *library* modules (`com.android.kotlin.multiplatform.library`), and `androidApp` is a thin application module.
 - **One module per feature**, each with its own clean-architecture layers: `domain/` (models, use cases, repository interfaces, no Compose types), `data/` (implementations, data sources), and `ui/{screens,components}`. Features never depend on each other. When one needs another's data, it declares an interface in its own domain and `composeApp` bridges it. Example: the catalog needs the language chosen in Settings. It depends only on `core/model`'s `LanguageProvider`, which `composeApp/.../data/AppLanguageProvider` implements on top of the Settings feature's preference.
-- **commonMain first.** Platform source sets exist only where a platform genuinely can't share code: `composeApp/iosMain` (the `UIViewController` entry) and `webApp`. The device language comes from Compose's common `Locale.current`, so it needs no expect/actual.
+- **commonMain first.** Platform source sets exist only where a platform genuinely can't share code: `core/webview` (web views), `composeApp/iosMain` (the `UIViewController` entry) and `webApp`. The device language comes from Compose's common `Locale.current`, so it needs no expect/actual.
 
 ## Screens
 
-There are three, in `composeApp/.../navigation`:
+There are five, in `composeApp/.../navigation`:
 
 | Route | Screen | What it shows |
 | --- | --- | --- |
 | `InPersonRoute` (start) | `feature/inperson/ui/screens/home` | Every game, with search, the filter chips, "Surprise me" and the Settings gear |
 | `InPersonGameRoute(id)` | `feature/inperson/ui/screens/detail` | One game: facts, materials to tick off, setup, rules, variations, original video |
 | `SettingsRoute` | `feature/settings/ui/screens` | Theme, in-app language, About |
+| `VirtualRoute` | `feature/virtual/ui/screens/list` | The Virtual tools (today only Quites): name, author, description, "the tool itself is in Portuguese" when it is, Open |
+| `VirtualToolRoute(id)` | `feature/virtual/ui/screens/tool` | The tool's live page in the web view |
 
 Things that differ from GameBox, on purpose:
+- **No landing screen.** GameBox opens on two big cards (in person / digital). Here, 39 games face one tool, so the games stay the start screen and a compact "Virtual · Split the bill" banner (`WorldBanner`, in the Virtual colours) under the filter chips leads to the Virtual section. It hides while a search or filter is active, so it never pushes results down. If the section grows, revisit this.
 - **No category screens.** The catalog has one category, so the start screen lists its games directly. `Category` stays in the model (the detail screen shows its emoji and short title), and the code still copes with several.
 - **The filter chips are data-driven.** `FilterOptions.of(games)` keeps a chip only if it matches some games but not all of them. With today's content that hides "No materials" (every game needs some), "Youngest 5" (no game is for under-8s) and "Adults only" (it would match everything). `YoungestPlayer.AGE_16` exists because a third of the games are 16+ or 12+.
 - **The games' running numbers are hidden.** They are 296 to 334: the position in the whole pedrovicente.pt guide, which means nothing here.
@@ -80,7 +86,7 @@ Things that differ from GameBox, on purpose:
 ### Strings and UI
 - User-visible text goes in each module's `composeResources/values/strings.xml` **and** `values-pt/strings.xml`. Never hardcode it.
 - Apostrophes: write `’` (typographic). Compose resources do **not** unescape `\'`, so it would show literally.
-- The theme is light and dark, with one world (`World.IN_PERSON`, coral → tangerine). `World` stays an enum so a second section can get its own accent. Take colours from `BachelorPartyBoxTheme.world(...)` / `MaterialTheme`, never literals in feature code.
+- The theme is light and dark, with two worlds: `World.IN_PERSON` (coral → tangerine) and `World.VIRTUAL` (indigo → teal, GameBox's digital accent). Take colours from `BachelorPartyBoxTheme.world(...)` / `MaterialTheme`, never literals in feature code.
 - Layout is edge to edge. Headers pad with `WindowInsets.safeDrawing`, and lists pad the navigation bar.
 
 ## Source content (authoritative — do not invent)
@@ -100,7 +106,8 @@ Rules:
 - The only derived data is the filter `facets` (indoor/outdoor, min age, max players, pairs, needs materials), computed from the English card in `extract_games.py`.
 - To refresh the content, use the skill `.claude/skills/refresh-game-catalog`.
 - Illustrations aren't bundled. They load from `https://www.pedrovicente.pt/_astro/*.webp`, and fall back to an emoji placeholder offline. The web build needs CORS on those images, because Coil downloads them with `fetch()`. pedrovicente.pt doesn't send the header itself: a Cloudflare response-header Transform Rule on the `pedrovicente.pt` zone sets `Access-Control-Allow-Origin: *` for `/_astro/*`. If web images show only placeholders, check that rule first (DevTools shows "blocked by CORS policy"). The file names carry a content hash, so a site rebuild can change them: refresh the catalog if illustrations stop loading everywhere.
-- **Reachability:** pedrovicente.pt and `*.github.io` were reachable from the cloud agent container when this repo was set up. Other sandboxes may block them. If yours does, work from the committed snapshots and say so in the PR.
+- **Virtual tools are other people's web apps.** They're listed in `feature/virtual/.../data/VirtualToolCatalog.kt` (id, title, URL, author, the page's languages, a one-line description in EN and PT). Load the live page; never copy a tool's code into this repository. Quites' Portuguese description is its page's own meta description, the English one a translation. The page is in European Portuguese only (`pageLanguages = PT`), so the card tells English users. Quites keeps the group in the browser's localStorage, so the web view must keep DOM storage on. It loads GoatCounter for a page-view count; `store-listing/data-safety.md` and `privacy-policy.md` describe it. Adding a tool means updating those two files and the content-rating notes in `store-listing/README.md`.
+- **Reachability:** pedrovicente.pt and `*.github.io` (including `tnbahia.github.io`) were reachable from the cloud agent container when this repo was set up. Other sandboxes may block them. If yours does, work from the committed snapshots and say so in the PR.
 
 ## Build and verify
 
@@ -151,14 +158,18 @@ To check UI changes without a device, use the skill `.claude/skills/check-web-ui
 - **In-app language:** Settings stores an optional language override. `AppLanguageProvider` (composeApp) feeds it to the catalog, and `ProvideAppLanguage` (`core/designsystem/locale`) makes `stringResource` follow it by swapping compose-resources' `internal` `LocalComposeEnvironment` (hence `@file:Suppress("INVISIBLE_REFERENCE")`). If a Compose Multiplatform bump breaks that file, re-check `ResourceEnvironment.kt` in that version's components-resources.
 - **Language change under Settings:** the start screen stays on the back stack under Settings, with its ViewModel and the games it loaded. So the screen calls `InPersonHomeViewModel.onShown()` on every `ON_RESUME`, and the ViewModel reads the catalog again (the repository keeps one language in memory, so it is cheap). Without that, the list keeps the old language's game texts after a switch. Any new screen that can sit under Settings needs the same.
 - **Web back navigation:** Compose for web already maps **Esc to Back**, so don't add a key listener, or Back fires twice.
+- **Web view per platform (`core/webview`):**
+  - **Web:** the page is an `<iframe>` overlay above the Compose canvas (`drawsOwnChrome = true`), with its own Close and "Open in new tab" pills in a bar that slides away. Compose for web already maps **Esc to Back**, so don't add a key listener. Offline, the overlay isn't added, so the Compose error state with Retry stays visible. Quites sends no `X-Frame-Options` or `frame-ancestors`, so framing works; if a tool ever does, the iframe stays blank. The iframe isn't sandboxed (the tool needs scripts, storage, downloads and the clipboard), and in a framed page the browser partitions its storage, so the group a user made in Quites directly isn't the one they see in the web app.
+  - **Android:** `WebView` with JavaScript and DOM storage on. Main-frame links to another host (Quites' GitHub and Ko-fi links) open in the browser; `<input type="file">` opens the system picker. File downloads (Quites' "Exportar para ficheiro") aren't handled: the tool screen's "Open in browser" covers them. Not immersive: the tool screen keeps the system bars and a top bar with Back, and pads the keyboard (`safeDrawing`).
+  - **iOS:** `WKWebView` (persistent data store, so localStorage survives). Links aren't intercepted: same-window links open inside the web view (Back leaves the screen), `target="_blank"` links do nothing. Never compiled: iOS isn't built anywhere yet (see "Build and verify").
 - **`Dispatchers.IO` doesn't exist on wasm.** Use `Dispatchers.Default` in common code.
 - **R8:** the keep rules are minimal on purpose (see `androidApp/proguard-rules.pro`). `scripts/verify-obfuscation.sh` asserts app classes are renamed and the manifest classes and `@Serializable` serializers (catalog DTOs, nav routes) survive. Extend its lists when you add something reached by name.
 - **Sandbox and CI Maven:** Maven Central can return 429/404 through the agent proxy. `scripts/setup-android-sdk.sh --maven-mirror` installs an init script that tries Google's mirror first. Even with it, the first resolution of a build can fail with "status code 429": wait a minute and run it again. CI's `scripts/gradle-retry.sh` passes the same script with `--init-script` on its last attempt, because runners occasionally can't reach Central or the Plugin Portal for minutes ("Plugin org.jetbrains.kotlin.multiplatform … was not found"). Never commit the mirror into the build files.
 - **Kover + AGP 9:** run the test tasks explicitly before `koverXmlReport`/`koverVerify`, as CI does.
-- **A game id used by name:** `AppModuleTest` resolves the detail ViewModel for `ring-hunt`. If a catalog refresh removes that game, point it at another one.
+- **Ids used by name:** `AppModuleTest` resolves the detail ViewModel for `ring-hunt` and the tool ViewModel for `quites`. If a catalog refresh removes that game, point it at another one.
 
 ## Commits and PRs
 
-- Use Conventional Commits, e.g. `feat(inperson): …`, `fix(settings): …`, `docs(agents): …`, `ci: …`. The PR title is checked by `.github/workflows/pr-title.yml`.
+- Use Conventional Commits, e.g. `feat(inperson): …`, `fix(settings): …`, `feat(virtual): …`, `fix(webview): …`, `docs(agents): …`, `ci: …`. The PR title is checked by `.github/workflows/pr-title.yml`.
 - Fill in `.github/pull_request_template.md`. The **Test plan must state what couldn't be run and why.**
 - CI/CD topology, secrets and signing are documented in [`CI_CD.md`](CI_CD.md).

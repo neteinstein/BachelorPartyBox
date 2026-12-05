@@ -37,4 +37,7 @@
     <string name="watch_video">Watch original video · %1$s</string>
     <string name="another_game">Another game</string>
     <string name="source_credit">From the pedrovicente.pt party games guide</string>
+    <string name="virtual_banner_eyebrow">Virtual</string>
+    <string name="virtual_banner_title">Split the bill</string>
+    <string name="virtual_banner_body">Quites works out who pays whom, right here in the app</string>
 </resources>
