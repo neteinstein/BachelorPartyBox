@@ -1,0 +1,176 @@
+name: Release
+
+# Builds the minified Android APK + App Bundle on every push to main and publishes them (with the
+# R8 mapping) as a GitHub Release.
+# - With the four signing secrets set, the release is signed with the upload key and is a normal
+#   ("latest") release.
+# - Without them, the build falls back to debug signing (androidApp/build.gradle.kts) and is
+#   published as a pre-release, so every merge still produces an installable build.
+# - A signed release is then uploaded to Google Play (the `internal` track on a push to main, or
+#   the track picked on a manual run) with .github/scripts/play_publish.py, the same uploader as
+#   neteinstein/sms-redirect. Needs PLAY_STORE_SERVICE_ACCOUNT_JSON; debug-signed builds never go.
+# iOS has no signing in CI yet (see CI_CD.md, "Signing status").
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+    inputs:
+      track:
+        description: 'Google Play track for this build (a new run = a new versionCode)'
+        required: true
+        default: 'internal'
+        type: choice
+        options:
+          - internal
+          - alpha
+          - beta
+          - production
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  JAVA_VERSION: '21'
+  JAVA_DISTRIBUTION: 'temurin'
+
+jobs:
+  release:
+    name: Build and publish Android release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      # `secrets` isn't available in step-level `if:`; check presence once and pass it on.
+      - name: Check signing secrets
+        id: secrets
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          PLAY_STORE_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_STORE_SERVICE_ACCOUNT_JSON }}
+        run: |
+          if [ -n "$PLAY_STORE_SERVICE_ACCOUNT_JSON" ]; then
+            echo "play=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "play=false" >> "$GITHUB_OUTPUT"
+          fi
+          if [ -n "$KEYSTORE_BASE64" ] && [ -n "$KEYSTORE_PASSWORD" ] && [ -n "$KEY_ALIAS" ] && [ -n "$KEY_PASSWORD" ]; then
+            echo "signed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "signed=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Android signing secrets are not set - publishing a debug-signed pre-release. See CI_CD.md."
+          fi
+
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up JDK ${{ env.JAVA_VERSION }}
+        uses: actions/setup-java@v6
+        with:
+          java-version: ${{ env.JAVA_VERSION }}
+          distribution: ${{ env.JAVA_DISTRIBUTION }}
+          cache: gradle
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v6
+
+      # A squash/rebase merge lands a commit that PR Checks never built: gate it again here.
+      - name: Lint and test
+        run: ./scripts/gradle-retry.sh ktlintCheck testAndroidHostTest --console=plain
+
+      - name: Decode signing keystore
+        if: steps.secrets.outputs.signed == 'true'
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          echo "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/release.keystore"
+          echo "KEYSTORE_FILE=$RUNNER_TEMP/release.keystore" >> "$GITHUB_ENV"
+
+      # KEYSTORE_FILE is only in the environment when the secrets exist; otherwise the release
+      # build type falls back to the debug signing config.
+      - name: Build release APK and AAB
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          APP_VERSION_CODE: ${{ github.run_number }}
+          APP_VERSION_NAME: "1.0.${{ github.run_number }}"
+        run: ./scripts/gradle-retry.sh assembleRelease bundleRelease
+
+      - name: Verify obfuscation
+        run: ./scripts/verify-obfuscation.sh
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION_NAME: "1.0.${{ github.run_number }}"
+          SIGNED: ${{ steps.secrets.outputs.signed }}
+        run: |
+          V="${VERSION_NAME//./_}"
+          mv androidApp/build/outputs/apk/release/androidApp-release.apk "BachelorPartyBox_${V}.apk"
+          mv androidApp/build/outputs/bundle/release/androidApp-release.aab "BachelorPartyBox_${V}.aab"
+          cp androidApp/build/outputs/mapping/release/mapping.txt "BachelorPartyBox_${V}-mapping.txt"
+          notes="APK SHA-1: \`$(sha1sum "BachelorPartyBox_${V}.apk" | awk '{print $1}')\`. The mapping file de-obfuscates crash traces from this APK only."
+          flags=()
+          if [ "$SIGNED" != "true" ]; then
+            flags+=(--prerelease)
+            notes="**Debug-signed pre-release** (the signing secrets aren't set): fine to sideload for testing, not for Google Play, and it won't install over a build signed with another key. ${notes}"
+          fi
+          if gh release view "v${VERSION_NAME}" >/dev/null 2>&1; then
+            # Re-run of the same run number: refresh the assets instead of failing.
+            gh release upload "v${VERSION_NAME}" "BachelorPartyBox_${V}.apk" "BachelorPartyBox_${V}.aab" "BachelorPartyBox_${V}-mapping.txt" --clobber
+          else
+            gh release create "v${VERSION_NAME}" "BachelorPartyBox_${V}.apk" "BachelorPartyBox_${V}.aab" "BachelorPartyBox_${V}-mapping.txt" \
+              --target "$GITHUB_SHA" \
+              --title "v${VERSION_NAME}" \
+              --notes "$notes" \
+              --generate-notes \
+              "${flags[@]}"
+          fi
+
+      # Only an upload-key-signed bundle can go to Play; the debug-signed fallback never does.
+      - name: Skip Google Play upload
+        if: steps.secrets.outputs.signed != 'true' || steps.secrets.outputs.play != 'true'
+        env:
+          SIGNED: ${{ steps.secrets.outputs.signed }}
+        run: |
+          if [ "$SIGNED" != "true" ]; then
+            echo "::notice::Not uploading to Google Play: this build is debug-signed."
+          else
+            echo "::notice::Not uploading to Google Play: PLAY_STORE_SERVICE_ACCOUNT_JSON isn't set. See CI_CD.md."
+          fi
+
+      - name: Decode Play Store service account key
+        if: steps.secrets.outputs.signed == 'true' && steps.secrets.outputs.play == 'true'
+        env:
+          PLAY_STORE_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_STORE_SERVICE_ACCOUNT_JSON }}
+        run: echo "$PLAY_STORE_SERVICE_ACCOUNT_JSON" > "$RUNNER_TEMP/play-store-key.json"
+
+      - name: Set up the Play upload script
+        if: steps.secrets.outputs.signed == 'true' && steps.secrets.outputs.play == 'true'
+        run: |
+          # A virtualenv: the runner's system Python refuses pip installs (PEP 668).
+          python3 -m venv "$RUNNER_TEMP/play-venv"
+          "$RUNNER_TEMP/play-venv/bin/pip" install --quiet google-auth==2.61.0 requests==2.32.5
+          (cd .github/scripts && "$RUNNER_TEMP/play-venv/bin/python" -m unittest test_play_publish)
+
+      # Last step on purpose: if it fails, the GitHub Release already exists. Re-running this job
+      # refreshes the release assets and uploads the same versionCode again.
+      - name: Upload to Google Play
+        if: steps.secrets.outputs.signed == 'true' && steps.secrets.outputs.play == 'true'
+        env:
+          VERSION_NAME: "1.0.${{ github.run_number }}"
+          TRACK: ${{ inputs.track || 'internal' }}
+        run: >-
+          "$RUNNER_TEMP/play-venv/bin/python" .github/scripts/play_publish.py
+          --key "$RUNNER_TEMP/play-store-key.json"
+          --package org.neteinstein.bachelorpartybox
+          --aab "BachelorPartyBox_${VERSION_NAME//./_}.aab"
+          --track "$TRACK"
+
+      - name: Remove keystore and Play key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/release.keystore" "$RUNNER_TEMP/play-store-key.json"
