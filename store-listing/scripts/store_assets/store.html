@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bachelor Party Box store assets</title>
+<!--
+  Template for every Play Store graphic. render.js calls window.renderAsset(kind, locale, index).
+  Screens are real captures of the web build (capture.js -> raw/<locale>/*.png). Fonts and colours
+  are the app's own: core/designsystem (Bricolage Grotesque + Nunito, Theme/Color.kt), and the icon
+  is androidApp/src/main/res/drawable/ic_launcher_{background,foreground}.xml, path for path.
+-->
+<style>
+@font-face { font-family: Bricolage; font-weight: 600; src: url(../../../core/designsystem/src/commonMain/composeResources/font/bricolage_semibold.ttf); }
+@font-face { font-family: Bricolage; font-weight: 700; src: url(../../../core/designsystem/src/commonMain/composeResources/font/bricolage_bold.ttf); }
+@font-face { font-family: Bricolage; font-weight: 800; src: url(../../../core/designsystem/src/commonMain/composeResources/font/bricolage_extrabold.ttf); }
+@font-face { font-family: Nunito; font-weight: 400; src: url(../../../core/designsystem/src/commonMain/composeResources/font/nunito_regular.ttf); }
+@font-face { font-family: Nunito; font-weight: 700; src: url(../../../core/designsystem/src/commonMain/composeResources/font/nunito_bold.ttf); }
+@font-face { font-family: Nunito; font-weight: 800; src: url(../../../core/designsystem/src/commonMain/composeResources/font/nunito_extrabold.ttf); }
+:root {
+  --coral: #FF6B5A; --tangerine: #FFA43A; --indigo: #5B5BF7;
+  --paper: #FFF8F1; --night: #14121C; --ink: #221E2E;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: var(--paper); }
+body { font-family: Nunito, sans-serif; color: var(--ink); }
+#stage { position: absolute; inset: 0; overflow: hidden; }
+.headline { font-family: Bricolage, sans-serif; font-weight: 800; letter-spacing: -0.03em; line-height: 1.02; text-wrap: balance; }
+.sub { font-weight: 700; line-height: 1.3; text-wrap: balance; }
+.eyebrow { display: inline-block; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; border-radius: 999px; }
+.phone { position: absolute; background: #0d0b12; border-radius: 64px; padding: 14px; box-shadow: 0 40px 90px rgba(20, 18, 28, 0.35); }
+.phone img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 52px; }
+.blob { position: absolute; border-radius: 50%; filter: blur(2px); opacity: 0.35; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script>
+// Upload order. Each screen: which raw capture, which background, and copy per locale.
+const SHOTS = [
+  { key: '01-home', raw: 'home', world: 'inperson',
+    'en-US': { eyebrow: 'Bachelor Party Box', head: 'The send-off, sorted.', sub: '39 games for bachelor and bachelorette parties in one box' },
+    'pt-PT': { eyebrow: 'Bachelor Party Box', head: 'A despedida, resolvida.', sub: '39 jogos para despedidas de solteiro e de solteira numa só caixa' } },
+  { key: '02-filters', raw: 'filters', world: 'inperson',
+    'en-US': { eyebrow: 'Find it fast', head: 'Filter by place, age and group', sub: 'Indoors or outdoors, pairs or a big crowd' },
+    'pt-PT': { eyebrow: 'Encontra depressa', head: 'Filtra por local, idade e grupo', sub: 'Interior ou exterior, pares ou muita gente' } },
+  { key: '03-detail', raw: 'detail', world: 'inperson',
+    'en-US': { eyebrow: 'Ready to play', head: 'Rules, step by step', sub: 'Materials to tick off, setup and variations for every game' },
+    'pt-PT': { eyebrow: 'Pronto a jogar', head: 'Regras, passo a passo', sub: 'Materiais para marcar, preparação e variações em cada jogo' } },
+  { key: '04-settings', raw: 'settings', world: 'dark',
+    'en-US': { eyebrow: 'Your way', head: 'Light or dark, English or Portuguese', sub: 'No account, no ads, nothing to sign up for' },
+    'pt-PT': { eyebrow: 'À tua maneira', head: 'Claro ou escuro, português ou inglês', sub: 'Sem conta, sem anúncios, sem registos' } },
+];
+const FEATURE = {
+  'en-US': { head: 'The send-off, sorted.', sub: 'Games for bachelor and bachelorette parties, ready for the room you’re in' },
+  'pt-PT': { head: 'A despedida, resolvida.', sub: 'Jogos para despedidas de solteiro e de solteira, prontos para a sala onde estás' },
+};
+window.SHOT_KEYS = SHOTS.map((s) => s.key);
+window.LOCALES = ['en-US', 'pt-PT'];
+
+const WORLDS = {
+  inperson: { bg: 'linear-gradient(150deg, #FF6B5A 0%, #FFA43A 100%)', ink: '#fff', chip: 'rgba(255,255,255,0.25)' },
+  dark: { bg: 'linear-gradient(160deg, #14121C 0%, #2A2340 100%)', ink: '#fff', chip: 'rgba(255,255,255,0.14)' },
+};
+
+// The launcher icon: background gradient + foreground paths, cropped to the visible 72dp of the
+// 108dp adaptive canvas. Play applies its own mask, so the corners stay square.
+function iconSvg(size, rounded = false) {
+  const r = rounded ? 'rx="16"' : '';
+  return `<svg width="${size}" height="${size}" viewBox="18 18 72 72" xmlns="http://www.w3.org/2000/svg">
+    <defs><linearGradient id="g" x1="0" y1="0" x2="108" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FF6B5A"/><stop offset="1" stop-color="#FFA43A"/>
+    </linearGradient>
+    <clipPath id="c"><rect x="18" y="18" width="72" height="72" ${r}/></clipPath></defs>
+    <g clip-path="url(#c)">
+      <path fill="url(#g)" d="M0,0h108v108h-108z"/>
+      <path fill="#FFFFFF" d="M28,50h52v23a5,5 0,0 1,-5 5h-42a5,5 0,0 1,-5 -5z"/>
+      <path fill="#FFFFFF" d="M28,40h52a3,3 0,0 1,3 3v5a2,2 0,0 1,-2 2h-54a2,2 0,0 1,-2 -2v-5a3,3 0,0 1,3 -3z"/>
+      <path fill="#FFA43A" d="M51,40h6v38h-6z"/>
+      <path fill="#000000" fill-opacity="0.08" d="M28,50h52v2.5h-52z"/>
+      <path fill="#FFFFFF" d="M54,40c-6,-9 -15,-9 -14,-3c1,4 8,4 14,3zM54,40c6,-9 15,-9 14,-3c-1,4 -8,4 -14,3z"/>
+      <path fill="#FF6B5A" d="M39.5,60.6a6.7,6.7 0,1 1,0 13.4a6.7,6.7 0,1 1,0 -13.4zM39.5,62.8a4.5,4.5 0,1 0,0 9a4.5,4.5 0,1 0,0 -9z"/>
+      <path fill="#5B5BF7" d="M36.9,54.6h5.2l1.7,2.4l-4.3,5.2l-4.3,-5.2z"/>
+      <path fill="#FFFFFF" fill-opacity="0.5" d="M36.9,54.6h2.1l-1.2,2.4h-2.6z"/>
+      <path fill="#5B5BF7" d="M61.2,56.5h14.6l-6.6,8.41v8.09h3.5a0.9,0.9 0,0 1,0 1.8h-8.4a0.9,0.9 0,0 1,0 -1.8h3.5v-8.09z"/>
+      <path fill="#FFFFFF" fill-opacity="0.45" d="M63.9,58.3h9.2l-1.25,1.6h-6.7z"/>
+      <path fill="#FF6B5A" d="M72.9,53.6a1.7,1.7 0,1 1,0 3.4a1.7,1.7 0,1 1,0 -3.4z"/>
+    </g></svg>`;
+}
+
+const raw = (locale, name) => `raw/${locale}/${name}.png`;
+const phone = (src, x, y, w) => {
+  const h = Math.round(w * 892 / 412) + 28;
+  return `<div class="phone" style="left:${x}px;top:${y}px;width:${w + 28}px;height:${h}px"><img src="${src}"></div>`;
+};
+const blobs = () => `
+  <div class="blob" style="width:520px;height:520px;right:-160px;top:-140px;background:rgba(255,255,255,0.35)"></div>
+  <div class="blob" style="width:380px;height:380px;left:-120px;bottom:-100px;background:rgba(255,255,255,0.25)"></div>`;
+
+window.renderAsset = (kind, locale, index) => {
+  const stage = document.getElementById('stage');
+  if (kind === 'icon') {
+    stage.innerHTML = iconSvg(512);
+    return;
+  }
+  if (kind === 'feature') {
+    const c = FEATURE[locale];
+    stage.style.background = WORLDS.inperson.bg;
+    stage.innerHTML = `${blobs()}
+      <div style="position:absolute;left:56px;top:64px;width:560px;color:#fff">
+        <div style="display:flex;align-items:center;gap:20px">${iconSvg(96, true)}
+          <div class="headline" style="font-size:44px">Bachelor Party Box</div></div>
+        <div class="headline" style="font-size:52px;margin-top:34px">${c.head}</div>
+        <div class="sub" style="font-size:24px;margin-top:18px;opacity:0.95">${c.sub}</div>
+      </div>
+      ${phone(raw(locale, 'home'), 640, 70, 160)}
+      ${phone(raw(locale, 'detail'), 818, 130, 160)}`;
+    return;
+  }
+  const s = SHOTS[index];
+  const c = s[locale];
+  const w = WORLDS[s.world];
+  stage.style.background = w.bg;
+  if (kind === 'phone') { // 1080 x 1920
+    stage.innerHTML = `${blobs()}
+      <div style="position:absolute;left:80px;right:80px;top:96px;color:${w.ink};text-align:center">
+        <span class="eyebrow" style="font-size:30px;padding:10px 26px;background:${w.chip}">${c.eyebrow}</span>
+        <div class="headline" style="font-size:88px;margin-top:30px">${c.head}</div>
+        <div class="sub" style="font-size:38px;margin-top:22px;opacity:0.95">${c.sub}</div>
+      </div>
+      ${phone(raw(locale, s.raw), 236, 610, 580)}`;
+  } else { // tablet: 1920 x 1080 landscape, phone beside the headline
+    stage.innerHTML = `${blobs()}
+      <div style="position:absolute;left:130px;top:0;bottom:0;width:900px;display:flex;flex-direction:column;justify-content:center;color:${w.ink}">
+        <div><span class="eyebrow" style="font-size:30px;padding:10px 26px;background:${w.chip}">${c.eyebrow}</span></div>
+        <div class="headline" style="font-size:104px;margin-top:34px">${c.head}</div>
+        <div class="sub" style="font-size:42px;margin-top:28px;opacity:0.95">${c.sub}</div>
+      </div>
+      ${phone(raw(locale, s.raw), 1240, 50, 440)}`;
+  }
+};
+</script>
+</body>
+</html>
