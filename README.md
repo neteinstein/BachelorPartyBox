@@ -7,9 +7,9 @@
 
 It runs on Android, iOS and the web (an installable PWA), in English and Portuguese, in light and dark themes.
 
-| Games | Filtered | Game | Rules | Settings |
+| Games | Filtered | Game | Virtual | Settings |
 | --- | --- | --- | --- | --- |
-| ![](docs/screenshots/home-light.png) | ![](docs/screenshots/filtered.png) | ![](docs/screenshots/detail.png) | ![](docs/screenshots/detail-rules.png) | ![](docs/screenshots/settings-dark-pt.png) |
+| ![](docs/screenshots/home-light.png) | ![](docs/screenshots/filtered.png) | ![](docs/screenshots/detail.png) | ![](docs/screenshots/virtual.png) | ![](docs/screenshots/settings-dark-pt.png) |
 
 ## How it's built
 

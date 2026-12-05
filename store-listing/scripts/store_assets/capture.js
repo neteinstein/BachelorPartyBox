@@ -38,7 +38,7 @@ const LOCALES = { 'en-US': 'en-US', 'pt-PT': 'pt-PT' };
     await page.close();
 
     page = await open('light');
-    await page.mouse.click(150, 520); // first game
+    await page.mouse.click(150, 650); // first game, under the Virtual banner
     await shot(page, 'detail', 3000);
     await page.close();
 

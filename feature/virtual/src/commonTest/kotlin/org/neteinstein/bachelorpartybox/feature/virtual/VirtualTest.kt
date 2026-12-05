@@ -83,7 +83,11 @@ class VirtualTest {
     fun toolViewModelTracksLoadingErrorAndRetry() =
         runTest {
             val vm = ToolViewModel("quites", GetVirtualToolUseCase(repo))
-            assertEquals("Quites", vm.state.value.tool?.title)
+            assertEquals(
+                "Quites",
+                vm.state.value.tool
+                    ?.title,
+            )
             assertTrue(vm.state.value.pageLoading)
             vm.onLoadingChange(false)
             assertFalse(vm.state.value.pageLoading)
@@ -98,5 +102,6 @@ class VirtualTest {
         }
 
     @Test
-    fun toolViewModelReportsAnUnknownTool() = runTest { assertTrue(ToolViewModel("nope", GetVirtualToolUseCase(repo)).state.value.notFound) }
+    fun toolViewModelReportsAnUnknownTool() =
+        runTest { assertTrue(ToolViewModel("nope", GetVirtualToolUseCase(repo)).state.value.notFound) }
 }

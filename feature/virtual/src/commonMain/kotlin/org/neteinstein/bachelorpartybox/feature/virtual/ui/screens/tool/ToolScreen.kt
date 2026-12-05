@@ -1,6 +1,5 @@
 package org.neteinstein.bachelorpartybox.feature.virtual.ui.screens.tool
 
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
@@ -32,6 +31,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -111,64 +111,72 @@ fun ToolContent(
 ) {
     val labels = WebPageLabels(close = stringResource(Res.string.close), openInNewTab = stringResource(Res.string.open_in_new_tab))
     val tool = state.tool
-    Column(modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
-        if (showTopBar) {
-            ToolTopBar(title = tool?.title.orEmpty(), onBack = onClose, onOpenInBrowser = onOpenInBrowser.takeIf { tool != null })
-        }
-        Box(
-            Modifier
-                .weight(1f)
-                .fillMaxWidth()
-                // The page's inputs must stay above the keyboard and the navigation bar.
-                .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom + WindowInsetsSides.Horizontal)),
-        ) {
-            if (tool != null && !state.error) {
-                WebPage(
-                    url = tool.url,
-                    reloadKey = state.reloadKey,
-                    labels = labels,
-                    onLoadingChange = onLoadingChange,
-                    onError = onError,
-                    onClose = onClose,
-                    modifier = Modifier.fillMaxSize(),
-                )
+    // A Surface, not a bare background: it sets the content colour, so text reads in dark mode too.
+    Surface(modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+        Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+            if (showTopBar) {
+                ToolTopBar(title = tool?.title.orEmpty(), onBack = onClose, onOpenInBrowser = onOpenInBrowser.takeIf { tool != null })
             }
-            AnimatedVisibility(tool != null && state.pageLoading && !state.error, enter = fadeIn(), exit = fadeOut()) {
-                if (tool != null) LoadingCurtain(tool)
-            }
-            if (state.error || state.notFound) {
-                Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background), contentAlignment = Alignment.Center) {
-                    if (state.notFound) {
-                        EmptyState("🧭", stringResource(Res.string.not_found_title), "")
-                    } else {
-                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                            EmptyState(
-                                emoji = "📡",
-                                title = stringResource(Res.string.error_title),
-                                body = stringResource(Res.string.error_body),
-                                actionLabel = stringResource(Res.string.retry),
-                                onAction = onRetry,
-                            )
-                            OutlinedButton(onClick = onClose) { Text(labels.close) }
+            Box(
+                Modifier
+                    .weight(1f)
+                    .fillMaxWidth()
+                    // The page's inputs must stay above the keyboard and the navigation bar.
+                    .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom + WindowInsetsSides.Horizontal)),
+            ) {
+                if (tool != null && !state.error) {
+                    WebPage(
+                        url = tool.url,
+                        reloadKey = state.reloadKey,
+                        labels = labels,
+                        onLoadingChange = onLoadingChange,
+                        onError = onError,
+                        onClose = onClose,
+                        modifier = Modifier.fillMaxSize(),
+                    )
+                }
+                // Qualified: inside the Column, the ColumnScope overload would otherwise be picked.
+                androidx.compose.animation.AnimatedVisibility(
+                    tool != null && state.pageLoading && !state.error,
+                    enter = fadeIn(),
+                    exit = fadeOut(),
+                ) {
+                    if (tool != null) LoadingCurtain(tool)
+                }
+                if (state.error || state.notFound) {
+                    Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background), contentAlignment = Alignment.Center) {
+                        if (state.notFound) {
+                            EmptyState("🧭", stringResource(Res.string.not_found_title), "")
+                        } else {
+                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                EmptyState(
+                                    emoji = "📡",
+                                    title = stringResource(Res.string.error_title),
+                                    body = stringResource(Res.string.error_body),
+                                    actionLabel = stringResource(Res.string.retry),
+                                    onAction = onRetry,
+                                )
+                                OutlinedButton(onClick = onClose) { Text(labels.close) }
+                            }
                         }
                     }
                 }
             }
         }
-    }
-    // The web overlay brings its own close pill, but only while the page shows.
-    if (!showTopBar && (state.error || state.notFound || tool == null)) {
-        Row(Modifier.safeDrawingPadding().padding(12.dp)) {
-            FilledIconButton(
-                onClick = onClose,
-                colors =
-                    IconButtonDefaults.filledIconButtonColors(
-                        containerColor = Color.Black.copy(alpha = 0.45f),
-                        contentColor = Color.White,
-                    ),
-                modifier = Modifier.size(44.dp),
-            ) {
-                Icon(Icons.Filled.Close, contentDescription = labels.close)
+        // The web overlay brings its own close pill, but only while the page shows.
+        if (!showTopBar && (state.error || state.notFound || tool == null)) {
+            Row(Modifier.safeDrawingPadding().padding(12.dp)) {
+                FilledIconButton(
+                    onClick = onClose,
+                    colors =
+                        IconButtonDefaults.filledIconButtonColors(
+                            containerColor = Color.Black.copy(alpha = 0.45f),
+                            contentColor = Color.White,
+                        ),
+                    modifier = Modifier.size(44.dp),
+                ) {
+                    Icon(Icons.Filled.Close, contentDescription = labels.close)
+                }
             }
         }
     }

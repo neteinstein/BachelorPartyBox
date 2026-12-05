@@ -19,7 +19,7 @@ Compose Multiplatform draws the same shared UI on every platform. In a cloud con
    NODE_PATH=$(npm root -g) node scripts/web-screenshots.js "$OUT" 412 860 dark pt-PT
    NODE_PATH=$(npm root -g) node scripts/web-screenshots.js "$OUT" 1280 800 light en-US
    ```
-   Each run writes six shots: the games list, the list with a filter chip on, the empty state, a game, the same game scrolled, and Settings. The script clicks fixed coordinates, because Compose renders into a canvas with no DOM to query. If a layout change moves the header, the chips or the cards, adjust the coordinates in `scripts/web-screenshots.js`.
+   Each run writes nine shots: the games list, the list with a filter chip on, the empty state, a game, the same game scrolled, Settings, the Virtual section, Quites loading, and Quites loaded (the live page from tnbahia.github.io, in the web build's iframe overlay; it needs network). The script clicks fixed coordinates, because Compose renders into a canvas with no DOM to query. If a layout change moves the header, the chips, the Virtual banner or the cards, adjust the coordinates in `scripts/web-screenshots.js`.
 3. Open the PNGs, compare light and dark, EN and PT, and phone and desktop. Check:
    - text is translated (no English on PT screens)
    - no literal `\'` or `%1$d`

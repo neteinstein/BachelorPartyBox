@@ -35,7 +35,8 @@ const { chromium } = require('playwright');
   const narrow = w < 600;
   const chipsY = narrow ? 340 : 272;
   const searchY = narrow ? 246 : 179;
-  const firstGameY = narrow ? 520 : 430;
+  const virtualY = narrow ? 435 : 357; // the "Virtual · Split the bill" banner under the chips
+  const firstGameY = narrow ? 650 : 520;
   await home();
   await shot('1-home', 0);
   await page.mouse.click(185, chipsY); // second filter chip ("Outdoors")
@@ -52,5 +53,11 @@ const { chromium } = require('playwright');
   await home();
   await page.mouse.click(w - 34, 30); // settings gear, top right of the header
   await shot('6-settings');
+  await home();
+  await page.mouse.click(w / 2, virtualY); // Virtual banner
+  await shot('7-virtual');
+  await page.mouse.click(200, 400); // the Quites card (the first card, at the left on desktop)
+  await shot('8-quites-loading', 300);
+  await shot('9-quites', 6000); // the live page, in the web build's iframe overlay
   await browser.close();
 })();

@@ -21,8 +21,10 @@ import org.w3c.dom.events.Event
 
 actual val drawsOwnChrome: Boolean = true
 
-private const val OVERLAY_STYLE = "position:fixed;inset:0;z-index:2147483000;background:#0b0a12;"
-private const val FRAME_STYLE = "border:0;width:100%;height:100%;display:block;background:#0b0a12;"
+// Transparent until the page has loaded, so the Compose loading curtain underneath shows through.
+private const val OVERLAY_STYLE = "position:fixed;inset:0;z-index:2147483000;background:transparent;"
+private const val OVERLAY_LOADED = "background:#0b0a12;"
+private const val FRAME_STYLE = "border:0;width:100%;height:100%;display:block;background:transparent;"
 private const val BAR_STYLE =
     "position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;gap:12px;" +
         "padding:calc(10px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) 10px " +
@@ -85,7 +87,10 @@ actual fun WebPage(
         // clipboard-write and web-share let a tool share what it made (Quites copies a link to the group).
         frame.setAttribute("allow", "fullscreen; web-share; clipboard-write")
         frame.setAttribute("title", url)
-        frame.addEventListener("load", { _: Event -> loading(false) })
+        frame.addEventListener("load", { _: Event ->
+            overlay.setAttribute("style", OVERLAY_STYLE + OVERLAY_LOADED)
+            loading(false)
+        })
         frame.src = url
 
         val reveal: (Event) -> Unit = { revealTick++ }

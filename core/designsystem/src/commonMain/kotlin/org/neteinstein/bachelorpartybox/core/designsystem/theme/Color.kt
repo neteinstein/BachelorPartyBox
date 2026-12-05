@@ -115,6 +115,7 @@ fun World.colors(dark: Boolean): WorldColors =
                 WorldColors(Palette.Coral, Palette.Tangerine, Palette.Sunshine.copy(alpha = 0.55f), Color.White)
             }
         }
+
         World.VIRTUAL -> {
             if (dark) {
                 WorldColors(Color(0xFF4F46E5), Color(0xFF0FA99C), Palette.Violet.copy(alpha = 0.45f), Color.White)

@@ -37,4 +37,3 @@ data class WebPageLabels(
  * so the caller's own close button would be unreachable and the platform draws one instead.
  */
 expect val drawsOwnChrome: Boolean
-
