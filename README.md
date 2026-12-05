@@ -5,7 +5,7 @@
 - 💍 **In person**: 39 games for bachelor and bachelorette parties, from the "Bachelor Parties" chapter of [pedrovicente.pt/games](https://www.pedrovicente.pt/games). Search, filter by place, age or group size, roll a 🎲 "surprise me", and tick off materials as you gather them. Works offline.
 - 🎁 **The rest of the guide**: its sibling [GameBox](https://github.com/neteinstein/GameBox) holds the other 326 party games and the screen games. This box is modelled on it, with the in-person games only for now.
 
-It runs on Android, iOS and the web (an installable PWA), in English and Portuguese, in light and dark themes.
+It runs on Android, iOS and the web (an installable PWA at <https://batchelorpartybox.pedrovicente.pt>), in English and Portuguese, in light and dark themes.
 
 | Games | Filtered | Game | Rules | Settings |
 | --- | --- | --- | --- | --- |

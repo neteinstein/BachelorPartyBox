@@ -1,8 +1,8 @@
 name: Deploy Web
 
 # Builds webApp's wasmJs production distribution on every push to main and publishes it to
-# Cloudflare Pages (free plan), project "bachelorpartybox" → https://bachelorpartybox.pages.dev
-# (the project still has to be created: see CI_CD.md). The build always runs (and is kept as the
+# Cloudflare Pages (free plan), project "bachelorpartybox" → https://batchelorpartybox.pedrovicente.pt
+# (custom domain; also https://bachelorpartybox.pages.dev). See CI_CD.md. The build always runs (and is kept as the
 # `web-dist` artifact). The deploy step runs when the CLOUDFLARE_API_TOKEN and
 # CLOUDFLARE_ACCOUNT_ID secrets are set; until then it is skipped with a notice instead of failing.
 
@@ -30,7 +30,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: cloudflare-pages
-      url: ${{ steps.deploy.outputs.deployment-url || 'https://bachelorpartybox.pages.dev' }}
+      url: ${{ steps.deploy.outputs.deployment-url || 'https://batchelorpartybox.pedrovicente.pt' }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7

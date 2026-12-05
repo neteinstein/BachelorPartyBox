@@ -52,10 +52,10 @@ On every push to `main` (or a manual run):
 
 ### Deploy Web
 
-On every push to `main` (or a manual run), it builds the wasm distribution and uploads it to the Cloudflare Pages project **`bachelorpartybox`** (free plan) with `cloudflare/wrangler-action` (`wrangler pages deploy`, direct upload, production branch `main`). The site will be <https://bachelorpartybox.pages.dev>, or that name with a suffix if Cloudflare says it is taken: put the real address in `deploy-web.yml` and here. Without `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` it skips the deploy with a notice instead of failing. After the deploy it also keeps the build as the `web-dist` artifact for 7 days; that upload can't fail the job, so a full Actions artifact quota no longer blocks a deploy.
+On every push to `main` (or a manual run), it builds the wasm distribution and uploads it to the Cloudflare Pages project **`bachelorpartybox`** (free plan) with `cloudflare/wrangler-action` (`wrangler pages deploy`, direct upload, production branch `main`). The site is <https://batchelorpartybox.pedrovicente.pt>, a custom domain of the project (its Pages address is <https://bachelorpartybox.pages.dev>). The domain is a proxied `CNAME batchelorpartybox → bachelorpartybox.pages.dev` in the `pedrovicente.pt` zone, plus the same name under the project's *Custom domains*; Cloudflare issues its certificate. It is spelled with a "t", like the repository. Without `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` it skips the deploy with a notice instead of failing. After the deploy it also keeps the build as the `web-dist` artifact for 7 days; that upload can't fail the job, so a full Actions artifact quota no longer blocks a deploy.
 
-One-time setup (**not done yet**: the Pages project doesn't exist and the secrets aren't set, so the deploy is skipped):
-1. Create the Pages project: `wrangler pages project create bachelorpartybox --production-branch main`.
+One-time setup (the Pages project, its custom domain and the DNS record exist; until both secrets are set, the deploy is skipped):
+1. ~~Create the Pages project~~ (done: `bachelorpartybox`, production branch `main`, custom domain `batchelorpartybox.pedrovicente.pt`).
 2. Cloudflare dashboard → My Profile → API Tokens → Create token → *Custom*, permission **Account → Cloudflare Pages → Edit**, scoped to your account.
 3. GitHub → Settings → Secrets and variables → Actions: add `CLOUDFLARE_API_TOKEN` (that token) and `CLOUDFLARE_ACCOUNT_ID` (the dashboard's account ID).
 
