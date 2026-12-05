@@ -6,19 +6,16 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 
-/**
- * A section of the app, with its own accent gradient on top of the shared scheme. The app is
- * in-person games only for now, so there is one. A digital world would be added here: GameBox,
- * the sibling app this one is modelled on, has both.
- */
-enum class World {
-    IN_PERSON,
-}
+/** The two halves of the app, as in GameBox: the in-person games and the digital web helpers. Each has its own accent gradient on top of the shared scheme. */
+enum class World { IN_PERSON, DIGITAL }
 
 internal object Palette {
     val Coral = Color(0xFFFF6B5A)
     val Tangerine = Color(0xFFFFA43A)
     val Sunshine = Color(0xFFFFD166)
+    val Indigo = Color(0xFF5B5BF7)
+    val Violet = Color(0xFF8B5CF6)
+    val Teal = Color(0xFF14C3B4)
 
     val Ink = Color(0xFF1E1B2E)
     val InkSoft = Color(0xFF4A4560)
@@ -109,6 +106,14 @@ fun World.colors(dark: Boolean): WorldColors =
                 WorldColors(Color(0xFFE8553F), Color(0xFFE8892A), Palette.Sunshine.copy(alpha = 0.35f), Color.White)
             } else {
                 WorldColors(Palette.Coral, Palette.Tangerine, Palette.Sunshine.copy(alpha = 0.55f), Color.White)
+            }
+        }
+
+        World.DIGITAL -> {
+            if (dark) {
+                WorldColors(Color(0xFF4F46E5), Color(0xFF0FA99C), Palette.Violet.copy(alpha = 0.45f), Color.White)
+            } else {
+                WorldColors(Palette.Indigo, Palette.Teal, Palette.Violet.copy(alpha = 0.4f), Color.White)
             }
         }
     }

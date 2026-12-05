@@ -13,6 +13,8 @@ import org.koin.dsl.module
 import org.neteinstein.bachelorpartybox.app.di.appModule
 import org.neteinstein.bachelorpartybox.core.model.AppLanguage
 import org.neteinstein.bachelorpartybox.core.model.LanguageProvider
+import org.neteinstein.bachelorpartybox.feature.digital.ui.screens.list.DigitalGamesViewModel
+import org.neteinstein.bachelorpartybox.feature.digital.ui.screens.player.GamePlayerViewModel
 import org.neteinstein.bachelorpartybox.feature.inperson.ui.screens.detail.GameDetailViewModel
 import org.neteinstein.bachelorpartybox.feature.inperson.ui.screens.home.InPersonHomeViewModel
 import org.neteinstein.bachelorpartybox.feature.settings.ui.screens.SettingsViewModel
@@ -47,6 +49,8 @@ class AppModuleTest {
         assertNotNull(koin.get<InPersonHomeViewModel>())
         assertNotNull(koin.get<GameDetailViewModel> { parametersOf("ring-hunt") })
         assertNotNull(koin.get<SettingsViewModel>())
+        assertNotNull(koin.get<DigitalGamesViewModel>())
+        assertNotNull(koin.get<GamePlayerViewModel> { parametersOf("quites") })
         koin.close()
     }
 }

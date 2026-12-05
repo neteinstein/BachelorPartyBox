@@ -32,9 +32,11 @@ dependencyResolutionManagement {
 // Shared building blocks (no feature logic).
 include(":core:model")
 include(":core:designsystem")
+include(":core:webview")
 
 // One module per feature: domain/ + data/ + ui/ inside each.
 include(":feature:inperson")
+include(":feature:digital")
 include(":feature:settings")
 
 // Shared app shell (navigation, theme switch, Koin graph) consumed by every platform entry point.

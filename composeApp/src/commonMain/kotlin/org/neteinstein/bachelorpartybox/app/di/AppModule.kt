@@ -9,6 +9,12 @@ import org.koin.dsl.module
 import org.neteinstein.bachelorpartybox.app.AppViewModel
 import org.neteinstein.bachelorpartybox.app.data.AppLanguageProvider
 import org.neteinstein.bachelorpartybox.core.model.LanguageProvider
+import org.neteinstein.bachelorpartybox.feature.digital.data.DigitalGameRepositoryImpl
+import org.neteinstein.bachelorpartybox.feature.digital.domain.DigitalGameRepository
+import org.neteinstein.bachelorpartybox.feature.digital.domain.GetDigitalGameUseCase
+import org.neteinstein.bachelorpartybox.feature.digital.domain.GetDigitalGamesUseCase
+import org.neteinstein.bachelorpartybox.feature.digital.ui.screens.list.DigitalGamesViewModel
+import org.neteinstein.bachelorpartybox.feature.digital.ui.screens.player.GamePlayerViewModel
 import org.neteinstein.bachelorpartybox.feature.inperson.data.BundledGameCatalogDataSource
 import org.neteinstein.bachelorpartybox.feature.inperson.data.GameCatalogDataSource
 import org.neteinstein.bachelorpartybox.feature.inperson.data.InPersonGameRepositoryImpl
@@ -56,4 +62,11 @@ val appModule =
         factory { PickRandomGameUseCase(get()) }
         viewModelOf(::InPersonHomeViewModel)
         viewModelOf(::GameDetailViewModel)
+
+        // Digital
+        singleOf(::DigitalGameRepositoryImpl) bind DigitalGameRepository::class
+        factoryOf(::GetDigitalGamesUseCase)
+        factoryOf(::GetDigitalGameUseCase)
+        viewModelOf(::DigitalGamesViewModel)
+        viewModelOf(::GamePlayerViewModel)
     }
