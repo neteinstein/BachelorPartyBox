@@ -201,6 +201,7 @@
      ],
      "setup": [
       "Antes da despedida, pedir à noiva (ou ao noivo) para responder às perguntas abaixo. Pode não responder às que não quiser.",
+      "Escrever as perguntas como se fossem para o noivo. Ela pode responder de lado às mais picantes. Avisar que, se ele não acertar, vai haver consequências.",
       "Sentar o noivo e pedir-lhe para escolher 2 amigos em quem confia para se sentarem ao lado dele.",
       "Cada um tem vários copos de shot à sua frente. Cada \"linha\" de 3 (um copo por pessoa) tem a mesma bebida."
      ],
@@ -212,6 +213,7 @@
       "No fim, o noivo escolhe 5 amigos e entram todos numa tenda para comerem o Surströmming."
      ],
      "variations": [
+      "Noivo sozinho: preparar uma lista numerada de shots, um por pergunta (cerveja, whisky, cola…). Se ele falhar, bebe o shot dessa pergunta.",
       "Seguir as rondas por ordem, para as perguntas irem aquecendo ao longo da noite.",
       "Ler a resposta da noiva depois de cada pergunta: as engraçadas são metade do jogo.",
       "Misturar alguns shots com sumo mantém o ritmo sem ninguém ir abaixo cedo demais.",
@@ -232,7 +234,10 @@
         "Qual foi a primeira refeição que comeram juntos?",
         "E a bebida?",
         "Qual é o filme favorito da noiva?",
-        "Qual é a app em que a noiva passa mais tempo no telemóvel?"
+        "Qual é a app em que a noiva passa mais tempo no telemóvel?",
+        "Qual é a música favorita da noiva?",
+        "Qual é a viagem de sonho da noiva?",
+        "Completa: \"Oh ___, já te disse tantas vezes a mesma coisa!\""
        ]
       },
       {
@@ -247,7 +252,9 @@
         "Qual é a maneira de deixar a noiva contente?",
         "Salto alto ou raso?",
         "Pés ou mãos?",
-        "Qual de nós (amigos aqui presentes) é que a noiva acha que é a pior influência para ti, e porquê?"
+        "Qual de nós (amigos aqui presentes) é que a noiva acha que é a pior influência para ti, e porquê?",
+        "Qual é a maneira mais fácil de irritar a noiva?",
+        "Qual é a asneira favorita dela? E porquê?"
        ]
       },
       {
@@ -279,7 +286,18 @@
         "Mãos, pés e boca?",
         "A noiva teve de dar uma nota de 1 a 10 à tua \"resistência\". Qual achas que foi a nota que ela deu?",
         "Qual é o sítio onde a noiva sempre quis fazer \"aquilo\", mas tu tiveste medo de ser apanhado?",
-        "Qual é a parte do corpo da noiva que tu adoras, mas que ela odeia que lhe toques?"
+        "Qual é a parte do corpo da noiva que tu adoras, mas que ela odeia que lhe toques?",
+        "Quantos filhos quer a noiva ter? E quantos contigo?",
+        "Quais vão ser os apelidos?",
+        "Cueca da avó ou fio dental?",
+        "Nudismo ou lingerie?",
+        "Onde foi a primeira vez?"
+       ]
+      },
+      {
+       "title": "Castigos",
+       "items": [
+        "Publicar um story no Instagram a declarar amor eterno à sogra, com uma foto dela."
        ]
       }
      ],
