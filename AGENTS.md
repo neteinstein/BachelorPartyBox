@@ -5,7 +5,7 @@ Guidance for coding agents (and humans) working in this repository. Read it befo
 Bachelor Party Box is the bachelor-party sibling of [GameBox](https://github.com/neteinstein/GameBox), and is modelled on it: same stack, same module layout, same conventions and CI.
 
 - **What it holds:** the 39 physical games of the "Bachelor Parties" category of <https://www.pedrovicente.pt/games> (the one category GameBox leaves out), rendered natively (searchable, filterable, offline). That site is built from the repository `neteinstein/neteinstein.org`.
-- **Two tabs, as in GameBox:** *In person* (the catalog above) and *Digital*. The Digital tab holds web helpers for the party, not games, embedded in a web view. For now it has one: **Quites** by Tiago Bahia (<https://tnbahia.github.io/quites/>, a bill splitter), taken from <https://www.pedrovicente.pt/friend-apps>. Don't add GameBox's digital games (Pensatempo and the rest) here: the owner wants only party helpers.
+- **Two halves, as in GameBox:** the start screen offers two big cards, *In person* (the catalog above) and *Digital*. The Digital tab holds web helpers for the party, not games, embedded in a web view. For now it has one: **Quites** by Tiago Bahia (<https://tnbahia.github.io/quites/>, a bill splitter), taken from <https://www.pedrovicente.pt/friend-apps>. Don't add GameBox's digital games (Pensatempo and the rest) here: the owner wants only party helpers.
 
 It ships on Android, iOS and the web (a wasm PWA), in English and Portuguese.
 
@@ -24,8 +24,8 @@ It ships on Android, iOS and the web (a wasm PWA), in English and Portuguese.
 core/model         Pure Kotlin domain models (InPersonGame, DigitalGame, GameFilter, FilterOptions, ThemeMode…). No Compose, ever.
 core/designsystem  Theme (light/dark, two "worlds"), fonts, motion tokens, shared composables.
 core/webview       GameWebView: expect/actual embedded browser (Android WebView, iOS WKWebView, iframe on wasm).
+feature/home       The start screen: the two choice cards (In person / Digital), with counts, and the Settings gear.
 feature/inperson   The game catalog: domain/ (repo interface, use cases), data/ (bundled JSON), ui/.
-                   Its home screen is the app's start screen.
 feature/digital    The Digital tab: the web-helper catalog (DigitalGameCatalog.kt, in code) and the full-screen player.
 feature/settings   Settings (gear on the start screen): theme, in-app language, About. domain/ + data/ own the
                    persisted theme and language preferences (multiplatform-settings).
@@ -38,19 +38,20 @@ iosApp             Hand-authored Xcode project + SwiftUI entry point.
 
 Why it is split this way:
 - **AGP 9 forbids** applying `org.jetbrains.kotlin.multiplatform` and `com.android.application` to the same module. Shared code therefore lives in KMP *library* modules (`com.android.kotlin.multiplatform.library`), and `androidApp` is a thin application module.
-- **One module per feature**, each with its own clean-architecture layers: `domain/` (models, use cases, repository interfaces, no Compose types), `data/` (implementations, data sources), and `ui/{screens,components}`. Features never depend on each other. When one needs another's data, it declares an interface in its own domain and `composeApp` bridges it. Example: the catalog needs the language chosen in Settings. It depends only on `core/model`'s `LanguageProvider`, which `composeApp/.../data/AppLanguageProvider` implements on top of the Settings feature's preference.
+- **One module per feature**, each with its own clean-architecture layers: `domain/` (models, use cases, repository interfaces, no Compose types), `data/` (implementations, data sources), and `ui/{screens,components}`. Features never depend on each other. When one needs another's data, it declares an interface in its own domain and `composeApp` bridges it. Example: the catalog needs the language chosen in Settings. It depends only on `core/model`'s `LanguageProvider`, which `composeApp/.../data/AppLanguageProvider` implements on top of the Settings feature's preference. Likewise the start screen's counts: `feature/home` declares `PlayCountsProvider`, and `composeApp/.../data/PlayCountsProviderImpl` implements it on top of the catalog and Digital repositories.
 - **commonMain first.** Platform source sets exist only where a platform genuinely can't share code: `composeApp/iosMain` (the `UIViewController` entry) and `webApp`. The device language comes from Compose's common `Locale.current`, so it needs no expect/actual.
 
 ## Screens
 
-There are five, in `composeApp/.../navigation`. `AppNavHost` wraps them in a bottom bar with two tabs (💍 In person, 📱 Digital) that shows only on the two tab roots; each tab keeps its own back stack (`saveState`/`restoreState`).
+There are six, in `composeApp/.../navigation`, laid out as in GameBox: the start screen offers the two halves, and each choice card grows into its section's header (shared bounds, keys `world-IN_PERSON` / `world-DIGITAL`, declared in `feature/home` and again in each section, since features don't depend on each other).
 
 | Route | Screen | What it shows |
 | --- | --- | --- |
-| `InPersonRoute` (start) | `feature/inperson/ui/screens/home` | Every game, with search, the filter chips, "Surprise me" and the Settings gear |
+| `HomeRoute` (start) | `feature/home/ui/screens` | Two cards, In person (game count) and Digital (helper count), and the Settings gear |
+| `InPersonRoute` | `feature/inperson/ui/screens/home` | Every game, with search, the filter chips and "Surprise me" |
 | `InPersonGameRoute(id)` | `feature/inperson/ui/screens/detail` | One game: facts, materials to tick off, setup, rules, variations, original video |
 | `SettingsRoute` | `feature/settings/ui/screens` | Theme, in-app language, About |
-| `DigitalRoute` (tab) | `feature/digital/ui/screens/list` | The party helpers (today only Quites), with author and an Open button |
+| `DigitalRoute` | `feature/digital/ui/screens/list` | The party helpers (today only Quites), with author and an Open button |
 | `PlayerRoute(id)` | `feature/digital/ui/screens/player` | The helper full screen in `GameWebView`, with a close handle and an offline error state |
 
 Things that differ from GameBox, on purpose:
@@ -153,7 +154,7 @@ To check UI changes without a device, use the skill `.claude/skills/check-web-ui
   - Swift sources live in the *synchronized* folder `iosApp/iosApp`, so adding a file needs no pbxproj edit.
   - If you edit the pbxproj, keep object IDs unique 24-hex strings, and remember `x86_64` is excluded.
 - **In-app language:** Settings stores an optional language override. `AppLanguageProvider` (composeApp) feeds it to the catalog, and `ProvideAppLanguage` (`core/designsystem/locale`) makes `stringResource` follow it by swapping compose-resources' `internal` `LocalComposeEnvironment` (hence `@file:Suppress("INVISIBLE_REFERENCE")`). If a Compose Multiplatform bump breaks that file, re-check `ResourceEnvironment.kt` in that version's components-resources.
-- **Language change under Settings:** the start screen stays on the back stack under Settings, with its ViewModel and the games it loaded. So the screen calls `InPersonHomeViewModel.onShown()` on every `ON_RESUME`, and the ViewModel reads the catalog again (the repository keeps one language in memory, so it is cheap). Without that, the list keeps the old language's game texts after a switch. Any new screen that can sit under Settings needs the same.
+- **Language change under Settings:** Settings opens from the start screen, which stays on the back stack under it. Its counts don't depend on the language; the catalog and Digital screens are created afresh after it. `InPersonHomeScreen` still calls `InPersonHomeViewModel.onShown()` on every `ON_RESUME`, which re-reads the catalog (cheap: the repository keeps one language in memory), so its texts stay right if it ever sits under Settings again. Any screen that can sit under Settings needs the same.
 - **Web back navigation:** Compose for web already maps **Esc to Back**, so don't add a key listener, or Back fires twice.
 - **`Dispatchers.IO` doesn't exist on wasm.** Use `Dispatchers.Default` in common code.
 - **R8:** the keep rules are minimal on purpose (see `androidApp/proguard-rules.pro`). `scripts/verify-obfuscation.sh` asserts app classes are renamed and the manifest classes and `@Serializable` serializers (catalog DTOs, nav routes) survive. Extend its lists when you add something reached by name.

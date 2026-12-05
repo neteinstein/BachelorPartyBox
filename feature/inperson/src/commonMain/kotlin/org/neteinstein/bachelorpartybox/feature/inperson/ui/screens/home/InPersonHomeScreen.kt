@@ -42,6 +42,7 @@ import org.neteinstein.bachelorpartybox.core.designsystem.components.EmptyState
 import org.neteinstein.bachelorpartybox.core.designsystem.components.WorldHeader
 import org.neteinstein.bachelorpartybox.core.designsystem.components.fullBleed
 import org.neteinstein.bachelorpartybox.core.designsystem.components.staggeredEntrance
+import org.neteinstein.bachelorpartybox.core.designsystem.motion.sharedBoundsIfAvailable
 import org.neteinstein.bachelorpartybox.core.designsystem.theme.BachelorPartyBoxTheme
 import org.neteinstein.bachelorpartybox.core.designsystem.theme.World
 import org.neteinstein.bachelorpartybox.core.model.Category
@@ -50,7 +51,7 @@ import org.neteinstein.bachelorpartybox.core.model.GroupSize
 import org.neteinstein.bachelorpartybox.core.model.Place
 import org.neteinstein.bachelorpartybox.core.model.YoungestPlayer
 import org.neteinstein.bachelorpartybox.feature.inperson.resources.Res
-import org.neteinstein.bachelorpartybox.feature.inperson.resources.app_name
+import org.neteinstein.bachelorpartybox.feature.inperson.resources.back
 import org.neteinstein.bachelorpartybox.feature.inperson.resources.empty_body
 import org.neteinstein.bachelorpartybox.feature.inperson.resources.empty_title
 import org.neteinstein.bachelorpartybox.feature.inperson.resources.filters_clear
@@ -59,7 +60,6 @@ import org.neteinstein.bachelorpartybox.feature.inperson.resources.home_title
 import org.neteinstein.bachelorpartybox.feature.inperson.resources.results_count
 import org.neteinstein.bachelorpartybox.feature.inperson.resources.search_clear
 import org.neteinstein.bachelorpartybox.feature.inperson.resources.search_hint
-import org.neteinstein.bachelorpartybox.feature.inperson.resources.settings
 import org.neteinstein.bachelorpartybox.feature.inperson.resources.surprise_me
 import org.neteinstein.bachelorpartybox.feature.inperson.resources.surprise_none
 import org.neteinstein.bachelorpartybox.feature.inperson.ui.components.FilterActions
@@ -68,12 +68,15 @@ import org.neteinstein.bachelorpartybox.feature.inperson.ui.components.GameCard
 import org.neteinstein.bachelorpartybox.feature.inperson.ui.components.SearchField
 import org.neteinstein.bachelorpartybox.feature.inperson.ui.components.SurpriseButton
 
+/** Same key as the In person card on the start screen (feature:home): the card grows into this header. */
+const val IN_PERSON_WORLD_KEY = "world-IN_PERSON"
+
 private val GridPadding = 16.dp
 
 /** The app's start screen: every game in the box, with search, filter chips and "Surprise me". */
 @Composable
 fun InPersonHomeScreen(
-    onOpenSettings: () -> Unit,
+    onBack: () -> Unit,
     onOpenGame: (String) -> Unit,
     modifier: Modifier = Modifier,
     viewModel: InPersonHomeViewModel = koinViewModel(),
@@ -90,7 +93,7 @@ fun InPersonHomeScreen(
     }
     InPersonHomeContent(
         state = state,
-        onOpenSettings = onOpenSettings,
+        onBack = onBack,
         onOpenGame = onOpenGame,
         onQueryChange = viewModel::onQueryChange,
         filterActions =
@@ -110,7 +113,7 @@ fun InPersonHomeScreen(
 @Composable
 fun InPersonHomeContent(
     state: InPersonHomeUiState,
-    onOpenSettings: () -> Unit,
+    onBack: () -> Unit,
     onOpenGame: (String) -> Unit,
     onQueryChange: (String) -> Unit,
     filterActions: FilterActions,
@@ -127,7 +130,6 @@ fun InPersonHomeContent(
         }
     }
     val emojiByCategory = remember(state.categories) { state.categories.associate { it.id to it.emoji } }
-    val onAccent = BachelorPartyBoxTheme.world(World.IN_PERSON).onAccent
     Scaffold(
         modifier = modifier,
         contentWindowInsets = WindowInsets(0),
@@ -146,26 +148,9 @@ fun InPersonHomeContent(
                     world = World.IN_PERSON,
                     title = stringResource(Res.string.home_title),
                     subtitle = if (state.totalGames == 0) null else stringResource(Res.string.home_subtitle, state.totalGames),
-                    modifier = Modifier.fullBleed(GridPadding),
-                    leading = {
-                        Text("💍", style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(end = 8.dp))
-                        Text(
-                            stringResource(Res.string.app_name),
-                            style = MaterialTheme.typography.titleLarge,
-                            color = onAccent,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    },
-                    actions = {
-                        IconButton(
-                            onClick = onOpenSettings,
-                            colors = IconButtonDefaults.iconButtonColors(containerColor = Color.White.copy(alpha = 0.22f)),
-                            modifier = Modifier.padding(start = 8.dp).size(44.dp),
-                        ) {
-                            Icon(Icons.Filled.Settings, contentDescription = stringResource(Res.string.settings), tint = onAccent)
-                        }
-                    },
+                    onBack = onBack,
+                    backLabel = stringResource(Res.string.back),
+                    modifier = Modifier.fullBleed(GridPadding).sharedBoundsIfAvailable(IN_PERSON_WORLD_KEY),
                 ) {
                     SearchField(
                         query = state.filter.query,
@@ -245,7 +230,7 @@ private fun InPersonHomePreview() {
                             groupSizes = GroupSize.entries,
                         ),
                 ),
-            onOpenSettings = {},
+            onBack = {},
             onOpenGame = {},
             onQueryChange = {},
             filterActions = FilterActions({}, {}, {}, {}, {}),

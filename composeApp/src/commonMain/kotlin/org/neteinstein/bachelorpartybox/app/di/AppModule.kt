@@ -8,6 +8,7 @@ import org.koin.dsl.bind
 import org.koin.dsl.module
 import org.neteinstein.bachelorpartybox.app.AppViewModel
 import org.neteinstein.bachelorpartybox.app.data.AppLanguageProvider
+import org.neteinstein.bachelorpartybox.app.data.PlayCountsProviderImpl
 import org.neteinstein.bachelorpartybox.core.model.LanguageProvider
 import org.neteinstein.bachelorpartybox.feature.digital.data.DigitalGameRepositoryImpl
 import org.neteinstein.bachelorpartybox.feature.digital.domain.DigitalGameRepository
@@ -15,6 +16,9 @@ import org.neteinstein.bachelorpartybox.feature.digital.domain.GetDigitalGameUse
 import org.neteinstein.bachelorpartybox.feature.digital.domain.GetDigitalGamesUseCase
 import org.neteinstein.bachelorpartybox.feature.digital.ui.screens.list.DigitalGamesViewModel
 import org.neteinstein.bachelorpartybox.feature.digital.ui.screens.player.GamePlayerViewModel
+import org.neteinstein.bachelorpartybox.feature.home.domain.GetPlayCountsUseCase
+import org.neteinstein.bachelorpartybox.feature.home.domain.PlayCountsProvider
+import org.neteinstein.bachelorpartybox.feature.home.ui.screens.HomeViewModel
 import org.neteinstein.bachelorpartybox.feature.inperson.data.BundledGameCatalogDataSource
 import org.neteinstein.bachelorpartybox.feature.inperson.data.GameCatalogDataSource
 import org.neteinstein.bachelorpartybox.feature.inperson.data.InPersonGameRepositoryImpl
@@ -62,6 +66,11 @@ val appModule =
         factory { PickRandomGameUseCase(get()) }
         viewModelOf(::InPersonHomeViewModel)
         viewModelOf(::GameDetailViewModel)
+
+        // Home: the start screen, with the two choices
+        singleOf(::PlayCountsProviderImpl) bind PlayCountsProvider::class
+        factoryOf(::GetPlayCountsUseCase)
+        viewModelOf(::HomeViewModel)
 
         // Digital
         singleOf(::DigitalGameRepositoryImpl) bind DigitalGameRepository::class

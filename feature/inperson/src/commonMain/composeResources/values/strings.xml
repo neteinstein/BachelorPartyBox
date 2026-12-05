@@ -1,9 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Bachelor Party Box</string>
     <string name="home_title">Games for the big send-off</string>
     <string name="home_subtitle">%1$d games for bachelor and bachelorette parties, from pedrovicente.pt</string>
-    <string name="settings">Settings</string>
     <string name="search_hint">Search a game or a material…</string>
     <string name="search_clear">Clear search</string>
     <string name="back">Back</string>
