@@ -16,6 +16,8 @@ import org.neteinstein.bachelorpartybox.core.model.LanguageProvider
 import org.neteinstein.bachelorpartybox.feature.inperson.ui.screens.detail.GameDetailViewModel
 import org.neteinstein.bachelorpartybox.feature.inperson.ui.screens.home.InPersonHomeViewModel
 import org.neteinstein.bachelorpartybox.feature.settings.ui.screens.SettingsViewModel
+import org.neteinstein.bachelorpartybox.feature.virtual.ui.screens.list.VirtualToolsViewModel
+import org.neteinstein.bachelorpartybox.feature.virtual.ui.screens.tool.ToolViewModel
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
@@ -47,6 +49,8 @@ class AppModuleTest {
         assertNotNull(koin.get<InPersonHomeViewModel>())
         assertNotNull(koin.get<GameDetailViewModel> { parametersOf("ring-hunt") })
         assertNotNull(koin.get<SettingsViewModel>())
+        assertNotNull(koin.get<VirtualToolsViewModel>())
+        assertNotNull(koin.get<ToolViewModel> { parametersOf("quites") })
         koin.close()
     }
 }

@@ -13,3 +13,12 @@ data object SettingsRoute
 data class InPersonGameRoute(
     val id: String,
 )
+
+/** The Virtual section: web apps such as Quites, opened in the web view. */
+@Serializable
+data object VirtualRoute
+
+@Serializable
+data class VirtualToolRoute(
+    val id: String,
+)

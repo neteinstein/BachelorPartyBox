@@ -9,10 +9,12 @@ build.
 **Answer: "All functionality is available without special access."** Bachelor Party Box has no
 login, no account, no paywall and no region lock. Optional note for the reviewer:
 
-> Bachelor Party Box has no account. It opens on its only list: 39 games for bachelor and
+> Bachelor Party Box has no account. It opens on its list of 39 games for bachelor and
 > bachelorette parties, bundled in the app, which work offline. Tap a game to read its rules.
-> The gear at the top right opens Settings: theme (System/Light/Dark), app language
-> (Automatic/English/Português) and About.
+> The "Virtual · Split the bill" card under the filters opens the Virtual section, whose one
+> entry, Quites, is a third-party bill-splitting web page (in Portuguese) shown in a web view; it
+> needs a connection. The gear at the top right opens Settings: theme (System/Light/Dark), app
+> language (Automatic/English/Português) and About.
 
 ## 2. Internal testing checklist
 
@@ -29,6 +31,23 @@ Settings and spot-check again.
 - [ ] A search with no match shows "Nothing here… yet" and its "Clear filters" button.
 - [ ] "Surprise me" opens a random game from the current list.
 - [ ] The gear (top right) opens Settings; Back returns to the list.
+- [ ] The "Virtual · Split the bill" card shows under the filters, and hides while a search or
+      filter is active.
+
+**Virtual (Quites)**
+- [ ] The card opens "Handy tools for the party" with one entry, Quites, by Tiago Bahia; in
+      English it says the tool itself is in Portuguese, in Português it doesn't.
+- [ ] "Open" shows "Opening Quites…", then the Quites page under a bar with Back, "Quites" and
+      "Open in browser".
+- [ ] Add two people and an expense; leave with Back, reopen Quites: the group is still there
+      (DOM storage). Kill and restart the app: still there.
+- [ ] Typing in Quites' fields keeps them above the keyboard.
+- [ ] "Importar de ficheiro" opens the system file picker. "Código no GitHub" and "Paga-me um
+      café" open in the browser, not inside the app.
+- [ ] "Open in browser" opens the same page in the browser (for what a web view can't do, such as
+      "Exportar para ficheiro").
+- [ ] In airplane mode, Quites shows "Can’t reach this tool" with "Try again" and "Close"; after
+      reconnecting, "Try again" loads it.
 
 **A game**
 - [ ] Shows group, age, duration and where, then materials, setup, rules and variations.

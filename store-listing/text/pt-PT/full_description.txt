@@ -15,6 +15,9 @@ Cada jogo mostra o tamanho do grupo, a idade, a duração e onde jogar, e depois
 🔎 ENCONTRA O JOGO CERTO DEPRESSA
 Pesquisa por nome, material ou idade. Filtra por jogos de interior ou exterior, a idade do jogador mais novo, pares, grupos pequenos ou muita gente. Não consegues decidir? Toca em "Surpreende-me".
 
+🧾 DIVIDIR A CONTA
+A secção Virtual abre o Quites, uma calculadora gratuita de Tiago Bahia, dentro da app: regista quem pagou o quê e vê quem paga a quem, com o menor número de transferências. O Quites precisa de ligação à internet.
+
 ✨ FEITO PARA NÃO ATRAPALHAR
 • Tema claro, escuro ou igual ao sistema
 • Português e inglês, a trocar nas Definições
@@ -23,6 +26,6 @@ Pesquisa por nome, material ou idade. Filtra por jogos de interior ou exterior, 
 🔞 PARA ADULTOS
 A maior parte dos jogos foi escrita para adultos e vários envolvem álcool. Cada jogo mostra a idade recomendada.
 
-As ilustrações dos jogos são carregadas da internet. Tudo o resto funciona offline.
+As ilustrações dos jogos e o Quites são carregados da internet. Os jogos funcionam offline.
 
 Todos os jogos vêm de pedrovicente.pt, de Pedro Vicente.

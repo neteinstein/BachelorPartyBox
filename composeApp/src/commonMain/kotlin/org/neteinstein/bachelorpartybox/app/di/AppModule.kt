@@ -26,6 +26,12 @@ import org.neteinstein.bachelorpartybox.feature.settings.data.SettingsThemeRepos
 import org.neteinstein.bachelorpartybox.feature.settings.domain.LanguageRepository
 import org.neteinstein.bachelorpartybox.feature.settings.domain.ThemeRepository
 import org.neteinstein.bachelorpartybox.feature.settings.ui.screens.SettingsViewModel
+import org.neteinstein.bachelorpartybox.feature.virtual.data.VirtualToolRepositoryImpl
+import org.neteinstein.bachelorpartybox.feature.virtual.domain.GetVirtualToolUseCase
+import org.neteinstein.bachelorpartybox.feature.virtual.domain.GetVirtualToolsUseCase
+import org.neteinstein.bachelorpartybox.feature.virtual.domain.VirtualToolRepository
+import org.neteinstein.bachelorpartybox.feature.virtual.ui.screens.list.VirtualToolsViewModel
+import org.neteinstein.bachelorpartybox.feature.virtual.ui.screens.tool.ToolViewModel
 
 /**
  * The whole dependency graph, for every platform. Register new dependencies here — not in
@@ -56,4 +62,11 @@ val appModule =
         factory { PickRandomGameUseCase(get()) }
         viewModelOf(::InPersonHomeViewModel)
         viewModelOf(::GameDetailViewModel)
+
+        // Virtual
+        single<VirtualToolRepository> { VirtualToolRepositoryImpl(get()) }
+        factoryOf(::GetVirtualToolsUseCase)
+        factoryOf(::GetVirtualToolUseCase)
+        viewModelOf(::VirtualToolsViewModel)
+        viewModelOf(::ToolViewModel)
     }

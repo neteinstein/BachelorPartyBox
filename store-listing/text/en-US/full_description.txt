@@ -15,6 +15,9 @@ Each game shows the group size, age, duration and where to play it, then the mat
 🔎 FIND THE RIGHT GAME FAST
 Search by name, material or age. Filter for indoors or outdoors, the youngest player's age, pairs, small groups or a big crowd. Can't decide? Tap "Surprise me".
 
+🧾 SPLIT THE BILL
+The Virtual section opens Quites, a free calculator by Tiago Bahia, right in the app: note who paid what and see who pays whom, with the fewest transfers. Quites itself is in Portuguese and needs an internet connection.
+
 ✨ MADE TO GET OUT OF THE WAY
 • Light, dark or follow your system
 • English and Portuguese, switchable in Settings
@@ -23,6 +26,6 @@ Search by name, material or age. Filter for indoors or outdoors, the youngest pl
 🔞 FOR ADULTS
 Most of the games are written for adults, and several involve alcohol. Each game shows its recommended age.
 
-The game illustrations load from the internet. Everything else works offline.
+The game illustrations and Quites load from the internet. The games themselves work offline.
 
 Every game comes from pedrovicente.pt, by Pedro Vicente.

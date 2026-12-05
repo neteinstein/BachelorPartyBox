@@ -39,6 +39,7 @@ import org.jetbrains.compose.resources.getString
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 import org.neteinstein.bachelorpartybox.core.designsystem.components.EmptyState
+import org.neteinstein.bachelorpartybox.core.designsystem.components.WorldBanner
 import org.neteinstein.bachelorpartybox.core.designsystem.components.WorldHeader
 import org.neteinstein.bachelorpartybox.core.designsystem.components.fullBleed
 import org.neteinstein.bachelorpartybox.core.designsystem.components.staggeredEntrance
@@ -62,6 +63,9 @@ import org.neteinstein.bachelorpartybox.feature.inperson.resources.search_hint
 import org.neteinstein.bachelorpartybox.feature.inperson.resources.settings
 import org.neteinstein.bachelorpartybox.feature.inperson.resources.surprise_me
 import org.neteinstein.bachelorpartybox.feature.inperson.resources.surprise_none
+import org.neteinstein.bachelorpartybox.feature.inperson.resources.virtual_banner_body
+import org.neteinstein.bachelorpartybox.feature.inperson.resources.virtual_banner_eyebrow
+import org.neteinstein.bachelorpartybox.feature.inperson.resources.virtual_banner_title
 import org.neteinstein.bachelorpartybox.feature.inperson.ui.components.FilterActions
 import org.neteinstein.bachelorpartybox.feature.inperson.ui.components.FilterBar
 import org.neteinstein.bachelorpartybox.feature.inperson.ui.components.GameCard
@@ -75,6 +79,7 @@ private val GridPadding = 16.dp
 fun InPersonHomeScreen(
     onOpenSettings: () -> Unit,
     onOpenGame: (String) -> Unit,
+    onOpenVirtual: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: InPersonHomeViewModel = koinViewModel(),
 ) {
@@ -92,6 +97,7 @@ fun InPersonHomeScreen(
         state = state,
         onOpenSettings = onOpenSettings,
         onOpenGame = onOpenGame,
+        onOpenVirtual = onOpenVirtual,
         onQueryChange = viewModel::onQueryChange,
         filterActions =
             FilterActions(
@@ -112,6 +118,7 @@ fun InPersonHomeContent(
     state: InPersonHomeUiState,
     onOpenSettings: () -> Unit,
     onOpenGame: (String) -> Unit,
+    onOpenVirtual: () -> Unit,
     onQueryChange: (String) -> Unit,
     filterActions: FilterActions,
     onSurpriseMe: () -> Unit,
@@ -187,6 +194,20 @@ fun InPersonHomeContent(
                     )
                 }
             }
+            // The way into the Virtual section (Quites, to split the bill). Hidden while searching or
+            // filtering, so it never pushes the results down.
+            if (!state.filter.isActive) {
+                fullWidth("virtual") {
+                    WorldBanner(
+                        world = World.VIRTUAL,
+                        emoji = "🧾",
+                        eyebrow = stringResource(Res.string.virtual_banner_eyebrow),
+                        title = stringResource(Res.string.virtual_banner_title),
+                        body = stringResource(Res.string.virtual_banner_body),
+                        onClick = onOpenVirtual,
+                    )
+                }
+            }
             if (state.filter.isActive) {
                 fullWidth("count") {
                     AnimatedContent(state.games.size, label = "count") { n ->
@@ -247,6 +268,7 @@ private fun InPersonHomePreview() {
                 ),
             onOpenSettings = {},
             onOpenGame = {},
+            onOpenVirtual = {},
             onQueryChange = {},
             filterActions = FilterActions({}, {}, {}, {}, {}),
             onSurpriseMe = {},

@@ -2,7 +2,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- The game illustrations load from the web. -->
+    <!-- The game illustrations load from the web, and the Virtual tools (Quites) are live web pages. -->
     <uses-permission android:name="android.permission.INTERNET" />
 
     <application

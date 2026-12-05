@@ -108,7 +108,7 @@ There is no promo video. The **Video** field is optional and takes a YouTube URL
 | Ads | **No, my app does not contain ads.** |
 | App access | All functionality available without special access (see `testing-instructions.md`) |
 | Data safety | See `data-safety.md`: no data collected or shared |
-| Government app / Financial features / Health | No / None / No |
+| Government app / Financial features / Health | No / None / No (Quites only does the arithmetic of who owes whom; it moves no money) |
 
 ### Content rating (IARC questionnaire)
 
@@ -118,8 +118,11 @@ Answer honestly for the content the app shows. Points that matter:
   *references to alcohol* and the mild sexual references. Expect a rating around PEGI 16 or 18 /
   Mature rather than Everyone.
 - No violence, no gambling, no user-generated content, no chat, no purchases.
-- The app has no WebView and no browsing: links open in the browser. Answer *No* to
-  "unrestricted internet access".
+- The app has a WebView, but only for the fixed pages of its Virtual section (today Quites,
+  `tnbahia.github.io/quites/`, a bill-splitting calculator); there is no address bar and no
+  general browsing, and on Android links that leave the page open in the browser. Answer *No*
+  to "unrestricted internet access". Quites has no chat or user-to-user sharing beyond a link
+  the user can copy themselves, and no purchases (a "buy me a coffee" link opens in the browser).
 
 ### Target audience and content
 

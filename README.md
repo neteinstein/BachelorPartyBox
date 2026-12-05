@@ -1,19 +1,19 @@
 # Bachelor Party Box
 
-**The send-off, sorted.** One box, 39 games:
+**The send-off, sorted.** One box, 39 games and a way to split the bill:
 
 - 💍 **In person**: 39 games for bachelor and bachelorette parties, from the "Bachelor Parties" chapter of [pedrovicente.pt/games](https://www.pedrovicente.pt/games). Search, filter by place, age or group size, roll a 🎲 "surprise me", and tick off materials as you gather them. Works offline.
-- 🎁 **The rest of the guide**: its sibling [GameBox](https://github.com/neteinstein/GameBox) holds the other 326 party games and the screen games. This box is modelled on it, with the in-person games only for now.
+- 🧾 **Virtual**: web apps that open inside the app. The first is [Quites](https://tnbahia.github.io/quites/) by Tiago Bahia (MIT, [code](https://github.com/tnbahia/quites)): add who paid what and it shows who pays whom, with the fewest transfers. It's in Portuguese and needs a connection; the "Virtual · Split the bill" card on the start screen leads to it.
 
 It runs on Android, iOS and the web (an installable PWA), in English and Portuguese, in light and dark themes.
 
-| Games | Filtered | Game | Rules | Settings |
+| Games | Filtered | Game | Virtual | Settings |
 | --- | --- | --- | --- | --- |
-| ![](docs/screenshots/home-light.png) | ![](docs/screenshots/filtered.png) | ![](docs/screenshots/detail.png) | ![](docs/screenshots/detail-rules.png) | ![](docs/screenshots/settings-dark-pt.png) |
+| ![](docs/screenshots/home-light.png) | ![](docs/screenshots/filtered.png) | ![](docs/screenshots/detail.png) | ![](docs/screenshots/virtual.png) | ![](docs/screenshots/settings-dark-pt.png) |
 
 ## How it's built
 
-Kotlin Multiplatform + Compose Multiplatform, MVVM with Koin, one module per feature. The catalog is a JSON snapshot extracted from the site's own pages (`docs/source/`). The site is built from [neteinstein/neteinstein.org](https://github.com/neteinstein/neteinstein.org), where these games are the `bachelor-olympics` category.
+Modelled on its sibling [GameBox](https://github.com/neteinstein/GameBox), which holds the other 326 party games of the guide and the screen games: Kotlin Multiplatform + Compose Multiplatform, MVVM with Koin, one module per feature, and GameBox's web view (`core/webview`) for the Virtual section. The catalog is a JSON snapshot extracted from the site's own pages (`docs/source/`). The site is built from [neteinstein/neteinstein.org](https://github.com/neteinstein/neteinstein.org), where these games are the `bachelor-olympics` category.
 
 - [`AGENTS.md`](AGENTS.md): stack, module layout, conventions, build commands, gotchas.
 - [`CI_CD.md`](CI_CD.md): pipelines, secrets, signing status.

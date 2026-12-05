@@ -16,11 +16,12 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.Stroke
 import org.neteinstein.bachelorpartybox.core.designsystem.theme.World
 import kotlin.math.PI
 import kotlin.math.sin
 
-/** Slow, looping background motifs: floating balloons and confetti. */
+/** Slow, looping background motifs: floating balloons and confetti (in person), drifting pixels (virtual). */
 @Composable
 fun WorldDecoration(
     world: World,
@@ -37,6 +38,7 @@ fun WorldDecoration(
     Canvas(modifier.fillMaxSize()) {
         when (world) {
             World.IN_PERSON -> drawBalloons(t, intensity)
+            World.VIRTUAL -> drawPixels(t, intensity)
         }
     }
 }
@@ -81,4 +83,26 @@ private fun DrawScope.drawBalloons(
             cornerRadius = CornerRadius(3f, 3f),
         )
     }
+}
+
+private fun DrawScope.drawPixels(
+    t: Float,
+    intensity: Float,
+) {
+    val cell = size.minDimension * 0.07f
+    for (i in 0 until 12) {
+        val col = (i * 7) % 10
+        val row = (i * 3) % 6
+        val bob = wave(t, i * 0.13f) * cell * 0.5f
+        val x = size.width * 0.5f + col * cell * 0.55f
+        val y = size.height * 0.1f + row * cell * 1.2f + bob
+        val alpha = (0.12f + 0.12f * ((wave(t, i * 0.17f) + 1f) / 2f)) * intensity
+        drawRoundRect(Color.White.copy(alpha = alpha), Offset(x, y), Size(cell, cell), CornerRadius(cell * 0.2f))
+    }
+    drawCircle(
+        Color.White.copy(alpha = 0.12f * intensity),
+        radius = size.minDimension * 0.28f,
+        center = Offset(size.width * 0.9f, size.height * 0.15f),
+        style = Stroke(width = 6f),
+    )
 }

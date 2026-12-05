@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="virtual_eyebrow">Virtual</string>
+    <string name="virtual_title">Ferramentas úteis para a festa</string>
+    <string name="virtual_subtitle">Aplicações web que abrem aqui mesmo, feitas por outras pessoas</string>
+    <string name="open_tool">Abrir</string>
+    <string name="made_by">De %1$s</string>
+    <string name="page_language">A ferramenta está em %1$s</string>
+    <string name="language_en">inglês</string>
+    <string name="language_pt">português</string>
+    <string name="back">Voltar</string>
+    <string name="close">Fechar</string>
+    <string name="open_in_browser">Abrir no browser</string>
+    <string name="open_in_new_tab">Abrir num novo separador</string>
+    <string name="loading_tool">A abrir o %1$s…</string>
+    <string name="error_title">Não foi possível abrir a ferramenta</string>
+    <string name="error_body">Funciona online. Verifica a ligação e tenta outra vez.</string>
+    <string name="retry">Tentar outra vez</string>
+    <string name="not_found_title">Ferramenta não encontrada</string>
+    <string name="credit">Estas ferramentas são projetos independentes, não fazem parte do Bachelor Party Box. Os teus dados ficam na ferramenta, neste dispositivo.</string>
+</resources>
