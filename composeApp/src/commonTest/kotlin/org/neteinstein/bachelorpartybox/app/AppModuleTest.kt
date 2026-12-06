@@ -64,7 +64,7 @@ class AppModuleTest {
     }
 
     @Test
-    fun playCountsSumCategoriesAndDigitalHelpers() =
+    fun playCountsSumCategoriesAndDigitalApps() =
         runTest {
             val inPerson =
                 object : InPersonGameRepository {
@@ -78,6 +78,6 @@ class AppModuleTest {
                 }
             val provider = PlayCountsProviderImpl(inPerson, DigitalGameRepositoryImpl { AppLanguage.EN })
             assertEquals(39, provider.inPersonCount())
-            assertEquals(1, provider.digitalCount())
+            assertEquals(2, provider.digitalCount())
         }
 }

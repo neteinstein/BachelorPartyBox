@@ -1,11 +1,11 @@
 package org.neteinstein.bachelorpartybox.core.model
 
-/** The groups of the Digital tab. Only party helpers (web apps for organising the day) for now. */
-enum class DigitalSection { HELPERS, }
+/** The groups of the Digital tab, in display order: games first, then party helpers. */
+enum class DigitalSection { GAMES, HELPERS, }
 
 /**
- * A web app opened inside the app's web view, on the Digital tab. Today that is only Quites, a
- * bill splitter from pedrovicente.pt/friend-apps. [iconKey] is a stable key the UI maps to a
+ * A web app opened inside the app's web view, on the Digital tab: Moral Hazard (a game) and Quites
+ * (a bill splitter from pedrovicente.pt/friend-apps). [iconKey] is a stable key the UI maps to a
  * bundled icon, so this model stays free of Compose types. [author] is set for apps made by
  * someone else, credited on the card.
  */

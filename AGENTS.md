@@ -5,7 +5,11 @@ Guidance for coding agents (and humans) working in this repository. Read it befo
 Bachelor Party Box is the bachelor-party sibling of [GameBox](https://github.com/neteinstein/GameBox), and is modelled on it: same stack, same module layout, same conventions and CI.
 
 - **What it holds:** the 39 physical games of the "Bachelor Parties" category of <https://www.pedrovicente.pt/games> (the one category GameBox leaves out), rendered natively (searchable, filterable, offline). That site is built from the repository `neteinstein/neteinstein.org`.
-- **Two halves, as in GameBox:** the start screen offers two big cards, *In person* (the catalog above) and *Digital*. The Digital tab holds web helpers for the party, not games, embedded in a web view. For now it has one: **Quites** by Tiago Bahia (<https://tnbahia.github.io/quites/>, a bill splitter), taken from <https://www.pedrovicente.pt/friend-apps>. Don't add GameBox's digital games (Pensatempo and the rest) here: the owner wants only party helpers.
+- **Two halves, as in GameBox:** the start screen offers two big cards, *In person* (the catalog above) and *Digital*. The Digital tab holds web apps embedded in a web view, in two sections, games first:
+  - **Games:** **Moral Hazard** (<https://moral-hazard.pedrovicente.pt/>, dark-humour games by the owner), listed first at the owner's request. It isn't on pedrovicente.pt yet, so its EN/PT descriptions are copied from the app's own "Fine print" text.
+  - **Party helpers:** **Quites** by Tiago Bahia (<https://tnbahia.github.io/quites/>, a bill splitter), taken from <https://www.pedrovicente.pt/friend-apps>.
+
+  Don't add GameBox's digital games (Pensatempo and the rest) here: add only what the owner asks for.
 
 It ships on Android, iOS and the web (a wasm PWA), in English and Portuguese.
 
@@ -26,7 +30,7 @@ core/designsystem  Theme (light/dark, two "worlds"), fonts, motion tokens, share
 core/webview       GameWebView: expect/actual embedded browser (Android WebView, iOS WKWebView, iframe on wasm).
 feature/home       The start screen: the two choice cards (In person / Digital), with counts, and the Settings gear.
 feature/inperson   The game catalog: domain/ (repo interface, use cases), data/ (bundled JSON), ui/.
-feature/digital    The Digital tab: the web-helper catalog (DigitalGameCatalog.kt, in code) and the full-screen player.
+feature/digital    The Digital tab: the web-app catalog (DigitalGameCatalog.kt, in code) and the full-screen player.
 feature/settings   Settings (gear on the start screen): theme, in-app language, About. domain/ + data/ own the
                    persisted theme and language preferences (multiplatform-settings).
 composeApp         App shell: App(), navigation, di/AppModule.kt, di/InitKoin.kt, AppLanguageProvider.
@@ -51,7 +55,7 @@ There are six, in `composeApp/.../navigation`, laid out as in GameBox: the start
 | `InPersonRoute` | `feature/inperson/ui/screens/home` | Every game, with search, the filter chips and "Surprise me" |
 | `InPersonGameRoute(id)` | `feature/inperson/ui/screens/detail` | One game: facts, materials to tick off, setup, rules, variations, original video |
 | `SettingsRoute` | `feature/settings/ui/screens` | Theme, in-app language, About |
-| `DigitalRoute` | `feature/digital/ui/screens/list` | The party helpers (today only Quites), with author and an Open button |
+| `DigitalRoute` | `feature/digital/ui/screens/list` | The web apps (Moral Hazard, then Quites), by section, with author and an Open button |
 | `PlayerRoute(id)` | `feature/digital/ui/screens/player` | The helper full screen in `GameWebView`, with a close handle and an offline error state |
 
 Things that differ from GameBox, on purpose:

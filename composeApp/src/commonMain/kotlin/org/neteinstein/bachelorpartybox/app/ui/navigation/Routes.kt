@@ -10,7 +10,7 @@ data object HomeRoute
 @Serializable
 data object InPersonRoute
 
-/** Digital: web helpers for the party (Quites). */
+/** Digital: web games and helpers for the party (Moral Hazard, Quites). */
 @Serializable
 data object DigitalRoute
 
