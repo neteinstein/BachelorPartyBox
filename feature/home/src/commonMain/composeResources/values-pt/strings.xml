@@ -7,10 +7,10 @@
     <string name="inperson_title">Jogos de grupo</string>
     <string name="inperson_body">%1$d jogos para despedidas de solteiro e de solteira</string>
     <string name="digital_eyebrow">Digital</string>
-    <string name="digital_title">Ajudas para a festa</string>
+    <string name="digital_title">Jogos web e ajudas</string>
     <plurals name="digital_body">
-        <item quantity="one">%1$d app web para organizar a festa</item>
-        <item quantity="other">%1$d apps web para organizar a festa</item>
+        <item quantity="one">%1$d app web para jogar e organizar a festa</item>
+        <item quantity="other">%1$d apps web para jogar e organizar a festa</item>
     </plurals>
     <string name="settings">Definições</string>
 </resources>

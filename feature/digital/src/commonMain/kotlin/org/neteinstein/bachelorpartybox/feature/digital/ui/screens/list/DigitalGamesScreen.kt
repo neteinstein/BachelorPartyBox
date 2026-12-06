@@ -33,6 +33,7 @@ import org.neteinstein.bachelorpartybox.feature.digital.resources.credit
 import org.neteinstein.bachelorpartybox.feature.digital.resources.digital_eyebrow
 import org.neteinstein.bachelorpartybox.feature.digital.resources.digital_subtitle
 import org.neteinstein.bachelorpartybox.feature.digital.resources.digital_title
+import org.neteinstein.bachelorpartybox.feature.digital.resources.section_games
 import org.neteinstein.bachelorpartybox.feature.digital.resources.section_helpers
 import org.neteinstein.bachelorpartybox.feature.digital.ui.components.DigitalGameCard
 import org.neteinstein.bachelorpartybox.feature.digital.ui.components.UniformCardGrid
@@ -43,7 +44,7 @@ const val DIGITAL_WORLD_KEY = "world-DIGITAL"
 
 private val GridPadding = 16.dp
 
-/** The Digital tab: web helpers for the party (Quites), each opened in the in-app web view. */
+/** The Digital tab: web games and helpers for the party, each opened in the in-app web view. */
 @Composable
 fun DigitalGamesScreen(
     onPlay: (String) -> Unit,
@@ -88,6 +89,7 @@ fun DigitalGamesContent(
                     Text(
                         stringResource(
                             when (section) {
+                                DigitalSection.GAMES -> Res.string.section_games
                                 DigitalSection.HELPERS -> Res.string.section_helpers
                             },
                         ),

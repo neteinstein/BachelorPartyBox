@@ -5,10 +5,14 @@ import org.neteinstein.bachelorpartybox.core.model.DigitalGame
 import org.neteinstein.bachelorpartybox.core.model.DigitalSection
 
 /**
- * The web apps of the Digital tab. Only Quites for now: a bill splitter for the party's costs,
- * listed on https://www.pedrovicente.pt/friend-apps (made by Tiago Bahia). Its title and
- * descriptions are copied verbatim from that page (EN) and /pt/friend-apps (PT); keep them in sync
- * with the site (see AGENTS.md, "Source content").
+ * The web apps of the Digital tab, in display order.
+ * - Moral Hazard (https://moral-hazard.pedrovicente.pt/), dark-humour games by Pedro Vicente. It
+ *   isn't listed on pedrovicente.pt yet, so its descriptions are the first sentence of the app's own
+ *   "Fine print" text, in English and Portuguese, copied verbatim.
+ * - Quites, a bill splitter for the party's costs, listed on https://www.pedrovicente.pt/friend-apps
+ *   (made by Tiago Bahia). Its title and descriptions are copied verbatim from that page (EN) and
+ *   /pt/friend-apps (PT).
+ * Keep them in sync with their sources (see AGENTS.md, "Source content").
  */
 internal object DigitalGameCatalog {
     private class Entry(
@@ -23,6 +27,19 @@ internal object DigitalGameCatalog {
 
     private val entries =
         listOf(
+            Entry(
+                id = "moral-hazard",
+                title = "Moral Hazard",
+                author = null,
+                playUrl = "https://moral-hazard.pedrovicente.pt/",
+                section = DigitalSection.GAMES,
+                iconKey = "moral-hazard",
+                description =
+                    mapOf(
+                        AppLanguage.EN to "Moral Hazard is a collection of dark-humour games.",
+                        AppLanguage.PT to "O Moral Hazard é uma coleção de jogos de humor negro.",
+                    ),
+            ),
             Entry(
                 id = "quites",
                 title = "Quites",

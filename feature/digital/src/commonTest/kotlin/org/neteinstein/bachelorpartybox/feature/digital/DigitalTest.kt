@@ -33,11 +33,15 @@ class DigitalTest {
     fun tearDown() = Dispatchers.resetMain()
 
     @Test
-    fun catalogHasOnlyQuitesForNow() =
+    fun catalogListsMoralHazardFirstThenQuites() =
         runTest {
             val games = repo.games()
-            assertEquals(listOf("quites"), games.map { it.id })
-            val quites = games.single()
+            assertEquals(listOf("moral-hazard", "quites"), games.map { it.id })
+            val moralHazard = games.first()
+            assertEquals(DigitalSection.GAMES, moralHazard.section)
+            assertEquals("https://moral-hazard.pedrovicente.pt/", moralHazard.playUrl)
+            assertNull(moralHazard.author)
+            val quites = games.last()
             assertEquals(DigitalSection.HELPERS, quites.section)
             assertEquals("https://tnbahia.github.io/quites/", quites.playUrl)
             assertEquals("Tiago Bahia", quites.author)
@@ -55,6 +59,10 @@ class DigitalTest {
             // Verbatim from pedrovicente.pt/friend-apps and /pt/friend-apps.
             assertEquals("Be wise when splitting bills.", en)
             assertEquals("Divide as contas com cabeça.", pt)
+            // Verbatim from the app's own "Fine print" text.
+            assertEquals("O Moral Hazard é uma coleção de jogos de humor negro.", repo.game("moral-hazard")!!.description)
+            language = AppLanguage.EN
+            assertEquals("Moral Hazard is a collection of dark-humour games.", repo.game("moral-hazard")!!.description)
         }
 
     @Test
@@ -66,13 +74,10 @@ class DigitalTest {
             val vm = DigitalGamesViewModel(GetDigitalGamesUseCase(repo))
             val s = vm.state.value
             assertFalse(s.loading)
-            assertEquals(listOf(DigitalSection.HELPERS), s.sections.map { it.first })
+            assertEquals(listOf(DigitalSection.GAMES, DigitalSection.HELPERS), s.sections.map { it.first })
             assertEquals(
-                listOf("quites"),
-                s.sections
-                    .single()
-                    .second
-                    .map { it.id },
+                listOf(listOf("moral-hazard"), listOf("quites")),
+                s.sections.map { (_, games) -> games.map { it.id } },
             )
         }
 

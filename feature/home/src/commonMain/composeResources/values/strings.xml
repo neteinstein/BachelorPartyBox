@@ -7,10 +7,10 @@
     <string name="inperson_title">Party games</string>
     <string name="inperson_body">%1$d games for bachelor and bachelorette parties</string>
     <string name="digital_eyebrow">Digital</string>
-    <string name="digital_title">Party helpers</string>
+    <string name="digital_title">Web games and helpers</string>
     <plurals name="digital_body">
-        <item quantity="one">%1$d web app to sort out the party</item>
-        <item quantity="other">%1$d web apps to sort out the party</item>
+        <item quantity="one">%1$d web app to play and sort out the party</item>
+        <item quantity="other">%1$d web apps to play and sort out the party</item>
     </plurals>
     <string name="settings">Settings</string>
 </resources>
