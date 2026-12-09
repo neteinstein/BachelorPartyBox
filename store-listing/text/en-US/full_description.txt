@@ -15,6 +15,9 @@ Each game shows the group size, age, duration and where to play it, then the mat
 🔎 FIND THE RIGHT GAME FAST
 Search by name, material or age. Filter for indoors or outdoors, the youngest player's age, pairs, small groups or a big crowd. Can't decide? Tap "Surprise me".
 
+📱 DIGITAL: PLAY AND SORT OUT THE PARTY
+Two web apps open right inside the app: Moral Hazard, a collection of dark-humour games, and Quites by Tiago Bahia, to be wise when splitting bills.
+
 ✨ MADE TO GET OUT OF THE WAY
 • Light, dark or follow your system
 • English and Portuguese, switchable in Settings
@@ -23,6 +26,6 @@ Search by name, material or age. Filter for indoors or outdoors, the youngest pl
 🔞 FOR ADULTS
 Most of the games are written for adults, and several involve alcohol. Each game shows its recommended age.
 
-The game illustrations load from the internet. Everything else works offline.
+The game illustrations and the Digital web apps load from the internet. Everything else works offline.
 
 Every game comes from pedrovicente.pt, by Pedro Vicente.

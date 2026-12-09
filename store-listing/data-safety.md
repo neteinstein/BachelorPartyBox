@@ -16,8 +16,16 @@ What the app actually does (verify before each submission):
 - **SDKs:** no analytics, crash reporting, ads or Firebase. Network code is Ktor + Coil for images
   (`gradle/libs.versions.toml`).
 - **Network:** illustrations from `www.pedrovicente.pt`. Links the user taps (original game
-  videos, pedrovicente.pt) open in the browser or the matching app, outside this app. There is no
-  WebView.
+  videos, pedrovicente.pt) open in the browser or the matching app, outside this app.
+- **Web view (the Digital tab):** `core/webview`'s `GameWebView` opens the two web apps the user
+  picks, with JavaScript and DOM storage on: **Moral Hazard** (`moral-hazard.pedrovicente.pt`, the
+  owner's own site) and **Quites** (`tnbahia.github.io/quites`, by Tiago Bahia). Checked in a
+  browser on 2026-12-09: Moral Hazard requested only its own host; Quites also sent a page view to
+  `quites.goatcounter.com` (GoatCounter, cookie-free visit counting run by Quites' author). Neither
+  set a cookie or localStorage on first load. Play asks you to declare what a web view collects
+  "if your app is in control of the code/behavior delivered through that webview" (not when users
+  browse the open web): that covers Moral Hazard, while Quites is a third-party site the app does
+  not control. Re-check both before each submission, and whenever a web app is added.
 
 ## Suggested answers
 
@@ -35,6 +43,6 @@ What the app actually does (verify before each submission):
 
 **Security practices**
 - **Is all user data encrypted in transit?** No user data is collected; every request the app
-  makes (the illustrations) is HTTPS.
+  makes (the illustrations and the two web apps) is HTTPS.
 - **Can users request that data be deleted?** No data is collected. Preferences are removed by
   clearing app storage or uninstalling.

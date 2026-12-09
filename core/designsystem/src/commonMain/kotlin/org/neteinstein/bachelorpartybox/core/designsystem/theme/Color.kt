@@ -16,6 +16,8 @@ internal object Palette {
     val Indigo = Color(0xFF5B5BF7)
     val Violet = Color(0xFF8B5CF6)
     val Teal = Color(0xFF14C3B4)
+    val Amber = Color(0xFFFFB36B)
+    val Mint = Color(0xFF5EE3D4)
 
     val Ink = Color(0xFF1E1B2E)
     val InkSoft = Color(0xFF4A4560)
@@ -88,32 +90,56 @@ internal val DarkScheme: ColorScheme =
         outlineVariant = Color(0xFF3C3750),
     )
 
-/** Accent colours of one [World], resolved for the current light/dark mode. */
+/**
+ * Colours of one [World], resolved for the current light/dark mode.
+ *
+ * [start]→[end] is the world's accent: buttons, step numbers and other small bright marks.
+ * The big hero surfaces (the start screen's cards and the section headers they grow into) are
+ * [night]: a dark backdrop in both themes, lit by the accent as a glow, with [highlight] for the
+ * small text and line icons on it.
+ */
 data class WorldColors(
     val start: Color,
     val end: Color,
     val glow: Color,
     val onAccent: Color,
+    val nightTop: Color,
+    val nightBottom: Color,
+    val highlight: Color,
 ) {
     val gradient: Brush get() = Brush.linearGradient(listOf(start, end))
-    val verticalGradient: Brush get() = Brush.verticalGradient(listOf(start, end))
+    val night: Brush get() = Brush.linearGradient(listOf(nightTop, nightBottom))
 }
 
-fun World.colors(dark: Boolean): WorldColors =
-    when (this) {
+// In dark mode the night surfaces sit a step above the background, so they still read as cards.
+private val NightLight = Palette.NightSunken to Palette.Night
+private val NightDark = Color(0xFF262236) to Color(0xFF17151F)
+
+fun World.colors(dark: Boolean): WorldColors {
+    val (top, bottom) = if (dark) NightDark else NightLight
+    return when (this) {
         World.IN_PERSON -> {
-            if (dark) {
-                WorldColors(Color(0xFFE8553F), Color(0xFFE8892A), Palette.Sunshine.copy(alpha = 0.35f), Color.White)
-            } else {
-                WorldColors(Palette.Coral, Palette.Tangerine, Palette.Sunshine.copy(alpha = 0.55f), Color.White)
-            }
+            WorldColors(
+                start = if (dark) Color(0xFFE8553F) else Palette.Coral,
+                end = if (dark) Color(0xFFE8892A) else Palette.Tangerine,
+                glow = Palette.Sunshine.copy(alpha = if (dark) 0.35f else 0.55f),
+                onAccent = Color.White,
+                nightTop = top,
+                nightBottom = bottom,
+                highlight = Palette.Amber,
+            )
         }
 
         World.DIGITAL -> {
-            if (dark) {
-                WorldColors(Color(0xFF4F46E5), Color(0xFF0FA99C), Palette.Violet.copy(alpha = 0.45f), Color.White)
-            } else {
-                WorldColors(Palette.Indigo, Palette.Teal, Palette.Violet.copy(alpha = 0.4f), Color.White)
-            }
+            WorldColors(
+                start = if (dark) Color(0xFF4F46E5) else Palette.Indigo,
+                end = if (dark) Color(0xFF0FA99C) else Palette.Teal,
+                glow = Palette.Violet.copy(alpha = if (dark) 0.45f else 0.4f),
+                onAccent = Color.White,
+                nightTop = top,
+                nightBottom = bottom,
+                highlight = Palette.Mint,
+            )
         }
     }
+}

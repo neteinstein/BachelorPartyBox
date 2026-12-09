@@ -26,9 +26,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
+import org.neteinstein.bachelorpartybox.core.designsystem.components.AppMark
 import org.neteinstein.bachelorpartybox.core.designsystem.components.staggeredEntrance
 import org.neteinstein.bachelorpartybox.core.designsystem.motion.sharedBoundsIfAvailable
 import org.neteinstein.bachelorpartybox.core.designsystem.theme.BachelorPartyBoxTheme
@@ -40,6 +42,8 @@ import org.neteinstein.bachelorpartybox.feature.home.resources.digital_body
 import org.neteinstein.bachelorpartybox.feature.home.resources.digital_eyebrow
 import org.neteinstein.bachelorpartybox.feature.home.resources.digital_title
 import org.neteinstein.bachelorpartybox.feature.home.resources.greeting
+import org.neteinstein.bachelorpartybox.feature.home.resources.ic_dice
+import org.neteinstein.bachelorpartybox.feature.home.resources.ic_phone
 import org.neteinstein.bachelorpartybox.feature.home.resources.inperson_body
 import org.neteinstein.bachelorpartybox.feature.home.resources.inperson_eyebrow
 import org.neteinstein.bachelorpartybox.feature.home.resources.inperson_title
@@ -79,8 +83,8 @@ fun HomeContent(
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-                    Text("💍", style = MaterialTheme.typography.headlineMedium, modifier = Modifier.padding(end = 8.dp))
-                    Text(stringResource(Res.string.app_name), style = MaterialTheme.typography.headlineMedium)
+                    AppMark(Modifier.padding(end = 10.dp).size(36.dp))
+                    Text(stringResource(Res.string.app_name), style = MaterialTheme.typography.headlineSmall)
                     Spacer(Modifier.weight(1f))
                     IconButton(
                         onClick = onOpenSettings,
@@ -101,7 +105,7 @@ fun HomeContent(
                 val inPerson: @Composable (Modifier) -> Unit = { m ->
                     WorldChoiceCard(
                         world = World.IN_PERSON,
-                        emoji = "🎉",
+                        icon = painterResource(Res.drawable.ic_dice),
                         eyebrow = stringResource(Res.string.inperson_eyebrow),
                         title = stringResource(Res.string.inperson_title),
                         body = state.counts?.let { stringResource(Res.string.inperson_body, it.inPerson) },
@@ -112,7 +116,7 @@ fun HomeContent(
                 val digital: @Composable (Modifier) -> Unit = { m ->
                     WorldChoiceCard(
                         world = World.DIGITAL,
-                        emoji = "📱",
+                        icon = painterResource(Res.drawable.ic_phone),
                         eyebrow = stringResource(Res.string.digital_eyebrow),
                         title = stringResource(Res.string.digital_title),
                         body = state.counts?.let { pluralStringResource(Res.plurals.digital_body, it.digital, it.digital) },

@@ -33,8 +33,8 @@ store-listing/
 |---|---|---|---|
 | App name | `text/<locale>/title.txt` | 30 | 25 / 25 |
 | Short description | `text/<locale>/short_description.txt` | 80 | 72 / 77 |
-| Full description | `text/<locale>/full_description.txt` | 4000 | 1241 / 1348 |
-| Release notes ("What's new") | `text/<locale>/release_notes.txt` | 500 | 174 / 170 |
+| Full description | `text/<locale>/full_description.txt` | 4000 | 1455 / 1570 |
+| Release notes ("What's new") | `text/<locale>/release_notes.txt` | 500 | 245 / 240 |
 
 Paste each file verbatim into the field for that locale. Add **pt-PT** under *Store presence →
 Main store listing → Manage translations*. The store title is "Bachelor Party Box: Games"
@@ -72,7 +72,7 @@ Upload in this order:
 
 | # | File | Headline (en-US) | Screen |
 |---|---|---|---|
-| 1 | `01-home.png` | The send-off, sorted. | The games list (start screen) |
+| 1 | `01-home.png` | The send-off, sorted. | The start screen (In person or Digital) |
 | 2 | `02-filters.png` | Filter by place, age and group | The list with a filter chip on |
 | 3 | `03-detail.png` | Rules, step by step | A game's detail |
 | 4 | `04-settings.png` | Light or dark, English or Portuguese | Settings, dark theme |
@@ -117,8 +117,10 @@ Answer honestly for the content the app shows. Points that matter:
   have mild sexual themes (kissing, lingerie and underwear gifts, "Adult Pictionary"). Declare
   *references to alcohol* and the mild sexual references. Expect a rating around PEGI 16 or 18 /
   Mature rather than Everyone.
+- The Digital tab's **Moral Hazard** is a collection of dark-humour games: rate what it shows too.
 - No violence, no gambling, no user-generated content, no chat, no purchases.
-- The app has no WebView and no browsing: links open in the browser. Answer *No* to
+- The Digital tab opens two fixed web apps (Moral Hazard and Quites) in an embedded web view, with
+  no address bar and no way to type a web address. Other links open in the browser. Answer *No* to
   "unrestricted internet access".
 
 ### Target audience and content

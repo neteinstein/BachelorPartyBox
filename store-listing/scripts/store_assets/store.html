@@ -7,7 +7,7 @@
   Template for every Play Store graphic. render.js calls window.renderAsset(kind, locale, index).
   Screens are real captures of the web build (capture.js -> raw/<locale>/*.png). Fonts and colours
   are the app's own: core/designsystem (Bricolage Grotesque + Nunito, Theme/Color.kt), and the icon
-  is androidApp/src/main/res/drawable/ic_launcher_{background,foreground}.xml, path for path.
+  is scripts/app_icon/pint_and_ring.py's drawing (the launcher icon), path for path.
 -->
 <style>
 @font-face { font-family: Bricolage; font-weight: 600; src: url(../../../core/designsystem/src/commonMain/composeResources/font/bricolage_semibold.ttf); }
@@ -58,32 +58,47 @@ window.SHOT_KEYS = SHOTS.map((s) => s.key);
 window.LOCALES = ['en-US', 'pt-PT'];
 
 const WORLDS = {
-  inperson: { bg: 'linear-gradient(150deg, #FF6B5A 0%, #FFA43A 100%)', ink: '#fff', chip: 'rgba(255,255,255,0.25)' },
-  dark: { bg: 'linear-gradient(160deg, #14121C 0%, #2A2340 100%)', ink: '#fff', chip: 'rgba(255,255,255,0.14)' },
+  inperson: {
+    bg: 'radial-gradient(circle at 88% 8%, rgba(255,107,90,0.55), transparent 55%), '
+      + 'radial-gradient(circle at 100% 100%, rgba(255,164,58,0.32), transparent 50%), '
+      + 'linear-gradient(160deg, #2A2639 0%, #14121C 100%)',
+    ink: '#fff', chip: 'rgba(255,255,255,0.12)', eyebrow: '#FFB36B', blob: 'rgba(255,179,107,0.35)',
+  },
+  dark: { bg: 'linear-gradient(160deg, #14121C 0%, #2A2340 100%)', ink: '#fff', chip: 'rgba(255,255,255,0.14)', eyebrow: '#fff', blob: 'rgba(255,255,255,0.35)' },
 };
 
-// The launcher icon: background gradient + foreground paths, cropped to the visible 72dp of the
-// 108dp adaptive canvas. Play applies its own mask, so the corners stay square.
+// The launcher icon ("Pint & ring": a beer mug with an engagement ring bobbing in the foam), as
+// scripts/app_icon/pint_and_ring.py draws it (build/app_icon/full.svg), cropped to the visible
+// 72dp of the 108dp adaptive canvas. Play applies its own mask, so the corners stay square.
 function iconSvg(size, rounded = false) {
   const r = rounded ? 'rx="16"' : '';
   return `<svg width="${size}" height="${size}" viewBox="18 18 72 72" xmlns="http://www.w3.org/2000/svg">
-    <defs><linearGradient id="g" x1="0" y1="0" x2="108" y2="108" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#FF6B5A"/><stop offset="1" stop-color="#FFA43A"/>
-    </linearGradient>
-    <clipPath id="c"><rect x="18" y="18" width="72" height="72" ${r}/></clipPath></defs>
+    <defs>
+      <linearGradient id="bg" x1="0" y1="0" x2="108" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2A2639"/>
+      <stop offset="1" stop-color="#14121C"/>
+      </linearGradient>
+      <radialGradient id="glow" cx="54" cy="46" r="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FF6B5A" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#FF6B5A" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="beer" x1="39.38" y1="50.94" x2="45.26" y2="83.28" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFD166"/>
+      <stop offset="0.6" stop-color="#FFA43A"/>
+      <stop offset="1" stop-color="#F08A3A"/>
+      </linearGradient>
+      <clipPath id="c"><rect x="18" y="18" width="72" height="72" ${r}/></clipPath>
+    </defs>
     <g clip-path="url(#c)">
-      <path fill="url(#g)" d="M0,0h108v108h-108z"/>
-      <path fill="#FFFFFF" d="M28,50h52v23a5,5 0,0 1,-5 5h-42a5,5 0,0 1,-5 -5z"/>
-      <path fill="#FFFFFF" d="M28,40h52a3,3 0,0 1,3 3v5a2,2 0,0 1,-2 2h-54a2,2 0,0 1,-2 -2v-5a3,3 0,0 1,3 -3z"/>
-      <path fill="#FFA43A" d="M51,40h6v38h-6z"/>
-      <path fill="#000000" fill-opacity="0.08" d="M28,50h52v2.5h-52z"/>
-      <path fill="#FFFFFF" d="M54,40c-6,-9 -15,-9 -14,-3c1,4 8,4 14,3zM54,40c6,-9 15,-9 14,-3c-1,4 -8,4 -14,3z"/>
-      <path fill="#FF6B5A" d="M39.5,60.6a6.7,6.7 0,1 1,0 13.4a6.7,6.7 0,1 1,0 -13.4zM39.5,62.8a4.5,4.5 0,1 0,0 9a4.5,4.5 0,1 0,0 -9z"/>
-      <path fill="#5B5BF7" d="M36.9,54.6h5.2l1.7,2.4l-4.3,5.2l-4.3,-5.2z"/>
-      <path fill="#FFFFFF" fill-opacity="0.5" d="M36.9,54.6h2.1l-1.2,2.4h-2.6z"/>
-      <path fill="#5B5BF7" d="M61.2,56.5h14.6l-6.6,8.41v8.09h3.5a0.9,0.9 0,0 1,0 1.8h-8.4a0.9,0.9 0,0 1,0 -1.8h3.5v-8.09z"/>
-      <path fill="#FFFFFF" fill-opacity="0.45" d="M63.9,58.3h9.2l-1.25,1.6h-6.7z"/>
-      <path fill="#FF6B5A" d="M72.9,53.6a1.7,1.7 0,1 1,0 3.4a1.7,1.7 0,1 1,0 -3.4z"/>
+      <rect width="108" height="108" fill="url(#bg)"/>
+      <rect width="108" height="108" fill="url(#glow)"/>
+      <path fill="url(#beer)" d="M40.85,50.94 L66.33,50.94 L66.33,78.38 A3.43,3.43 0 0 1 62.9,81.81 L44.28,81.81 A3.43,3.43 0 0 1 40.85,78.38 Z"/>
+      <path fill="#FFF8F1" fill-opacity="0.55" d="M46.93,73.48 A1.27,1.27 0 1 1 49.47,73.48 A1.27,1.27 0 1 1 46.93,73.48 Z M54.08,64.66 A0.98,0.98 0 1 1 56.04,64.66 A0.98,0.98 0 1 1 54.08,64.66 Z M59.47,75.44 A1.47,1.47 0 1 1 62.41,75.44 A1.47,1.47 0 1 1 59.47,75.44 Z M49.38,58.78 A0.78,0.78 0 1 1 50.94,58.78 A0.78,0.78 0 1 1 49.38,58.78 Z"/>
+      <path fill="none" stroke="#FFF8F1" stroke-width="2.94" stroke-linecap="round" stroke-linejoin="round" d="M39.38,48 L39.38,78.38 A4.9,4.9 0 0 0 44.28,83.28 L62.9,83.28 A4.9,4.9 0 0 0 67.8,78.38 L67.8,48 M67.8,55.84 L73.19,55.84 A4.9,4.9 0 0 1 78.09,60.74 L78.09,70.54 A4.9,4.9 0 0 1 73.19,75.44 L67.8,75.44"/>
+      <path fill="none" stroke="#FFD166" stroke-width="3.14" d="M49.18,37.71 A7.84,7.84 0 1 1 64.86,37.71 A7.84,7.84 0 1 1 49.18,37.71 Z"/>
+      <path fill="#FFF8F1" d="M50.47,23.18 L55.98,21.81 L59.22,23.83 L55.12,30.1 L48.57,26.49 Z"/>
+      <path fill="#1E1B2E" fill-opacity="0.18" d="M48.57,26.49 L59.22,23.83 L55.12,30.1 Z"/>
+      <path fill="#FFF8F1" d="M39.67,45.06 L67.51,45.06 A2.45,2.45 0 0 1 69.96,47.51 L69.96,49.47 A1.47,1.47 0 0 1 68.49,50.94 L38.69,50.94 A1.47,1.47 0 0 1 37.22,49.47 L37.22,47.51 A2.45,2.45 0 0 1 39.67,45.06 Z M39.77,46.53 A4.51,4.51 0 1 1 48.79,46.53 A4.51,4.51 0 1 1 39.77,46.53 Z M48.1,46.53 A5.49,5.49 0 1 1 59.08,46.53 A5.49,5.49 0 1 1 48.1,46.53 Z M57.71,46.53 A4.7,4.7 0 1 1 67.11,46.53 A4.7,4.7 0 1 1 57.71,46.53 Z M38.4,49.96 L43.89,49.96 L43.89,54.57 A2.74,2.74 0 0 1 38.4,54.57 Z"/>
     </g></svg>`;
 }
 
@@ -92,9 +107,9 @@ const phone = (src, x, y, w) => {
   const h = Math.round(w * 892 / 412) + 28;
   return `<div class="phone" style="left:${x}px;top:${y}px;width:${w + 28}px;height:${h}px"><img src="${src}"></div>`;
 };
-const blobs = () => `
-  <div class="blob" style="width:520px;height:520px;right:-160px;top:-140px;background:rgba(255,255,255,0.35)"></div>
-  <div class="blob" style="width:380px;height:380px;left:-120px;bottom:-100px;background:rgba(255,255,255,0.25)"></div>`;
+const blobs = (w) => `
+  <div class="blob" style="width:520px;height:520px;right:-160px;top:-140px;background:${w.blob}"></div>
+  <div class="blob" style="width:380px;height:380px;left:-120px;bottom:-100px;background:${w.blob};opacity:0.25"></div>`;
 
 window.renderAsset = (kind, locale, index) => {
   const stage = document.getElementById('stage');
@@ -105,7 +120,7 @@ window.renderAsset = (kind, locale, index) => {
   if (kind === 'feature') {
     const c = FEATURE[locale];
     stage.style.background = WORLDS.inperson.bg;
-    stage.innerHTML = `${blobs()}
+    stage.innerHTML = `${blobs(WORLDS.inperson)}
       <div style="position:absolute;left:56px;top:64px;width:560px;color:#fff">
         <div style="display:flex;align-items:center;gap:20px">${iconSvg(96, true)}
           <div class="headline" style="font-size:44px">Bachelor Party Box</div></div>
@@ -121,17 +136,17 @@ window.renderAsset = (kind, locale, index) => {
   const w = WORLDS[s.world];
   stage.style.background = w.bg;
   if (kind === 'phone') { // 1080 x 1920
-    stage.innerHTML = `${blobs()}
+    stage.innerHTML = `${blobs(w)}
       <div style="position:absolute;left:80px;right:80px;top:96px;color:${w.ink};text-align:center">
-        <span class="eyebrow" style="font-size:30px;padding:10px 26px;background:${w.chip}">${c.eyebrow}</span>
+        <span class="eyebrow" style="font-size:30px;padding:10px 26px;background:${w.chip};color:${w.eyebrow}">${c.eyebrow}</span>
         <div class="headline" style="font-size:88px;margin-top:30px">${c.head}</div>
         <div class="sub" style="font-size:38px;margin-top:22px;opacity:0.95">${c.sub}</div>
       </div>
       ${phone(raw(locale, s.raw), 236, 610, 580)}`;
   } else { // tablet: 1920 x 1080 landscape, phone beside the headline
-    stage.innerHTML = `${blobs()}
+    stage.innerHTML = `${blobs(w)}
       <div style="position:absolute;left:130px;top:0;bottom:0;width:900px;display:flex;flex-direction:column;justify-content:center;color:${w.ink}">
-        <div><span class="eyebrow" style="font-size:30px;padding:10px 26px;background:${w.chip}">${c.eyebrow}</span></div>
+        <div><span class="eyebrow" style="font-size:30px;padding:10px 26px;background:${w.chip};color:${w.eyebrow}">${c.eyebrow}</span></div>
         <div class="headline" style="font-size:104px;margin-top:34px">${c.head}</div>
         <div class="sub" style="font-size:42px;margin-top:28px;opacity:0.95">${c.sub}</div>
       </div>

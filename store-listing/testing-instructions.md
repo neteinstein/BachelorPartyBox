@@ -9,9 +9,11 @@ build.
 **Answer: "All functionality is available without special access."** Bachelor Party Box has no
 login, no account, no paywall and no region lock. Optional note for the reviewer:
 
-> Bachelor Party Box has no account. It opens on its only list: 39 games for bachelor and
-> bachelorette parties, bundled in the app, which work offline. Tap a game to read its rules.
-> The gear at the top right opens Settings: theme (System/Light/Dark), app language
+> Bachelor Party Box has no account. It opens on a start screen with two cards. "In person"
+> holds 39 games for bachelor and bachelorette parties, bundled in the app, which work offline:
+> tap a game to read its rules. "Digital" holds two web apps that open inside the app and need a
+> connection: Moral Hazard (dark-humour party games) and Quites (a bill splitter). The gear at the
+> top right of the start screen opens Settings: theme (System/Light/Dark), app language
 > (Automatic/English/Português) and About.
 
 ## 2. Internal testing checklist
@@ -20,7 +22,16 @@ Install the build from the internal track on at least one phone (Android 12L/API
 app's minSdk) and, if possible, a tablet. Run each step in English, then switch to Português in
 Settings and spot-check again.
 
-**Games list (start screen)**
+**Start screen**
+- [ ] Shows the app mark and name, then two cards: "In person" (39 games) and "Digital" (2 web
+      apps), on dark "night" cards in both themes.
+- [ ] Each card opens its section, growing into the section's header; Back returns to the start
+      screen.
+- [ ] The gear (top right) opens Settings; Back returns to the start screen.
+- [ ] The launcher icon (a beer mug with a ring in the foam) looks right on the home screen, and
+      as a themed (monochrome) icon on Android 13+ with themed icons on.
+
+**In person: the games list**
 - [ ] Opens to "Games for the big send-off"; the line under it reads 39 games.
 - [ ] All 39 games are listed, each with its illustration (online) or the emoji placeholder
       (airplane mode).
@@ -28,7 +39,6 @@ Settings and spot-check again.
 - [ ] Each filter chip narrows the list and shows "N games found"; "Clear filters" resets it.
 - [ ] A search with no match shows "Nothing here… yet" and its "Clear filters" button.
 - [ ] "Surprise me" opens a random game from the current list.
-- [ ] The gear (top right) opens Settings; Back returns to the list.
 
 **A game**
 - [ ] Shows group, age, duration and where, then materials, setup, rules and variations.
@@ -36,6 +46,11 @@ Settings and spot-check again.
       Hunt") opens Instagram/the browser.
 - [ ] "Another game" replaces it with a random one.
 - [ ] With airplane mode on, every game still opens.
+
+**Digital**
+- [ ] Lists "Games" (Moral Hazard) then "Party helpers" (Quites, by Tiago Bahia).
+- [ ] "Open" shows the web app full screen; the close handle returns to the list.
+- [ ] With airplane mode on, "Open" shows "Can’t reach it"; "Try again" loads it once back online.
 
 **Settings**
 - [ ] Theme: System follows the device's dark mode; Light and Dark force it, also after a restart.

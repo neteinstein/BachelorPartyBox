@@ -1,11 +1,8 @@
 package org.neteinstein.bachelorpartybox.feature.home.ui.components
 
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.tween
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -21,22 +18,22 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.unit.dp
 import org.neteinstein.bachelorpartybox.core.designsystem.components.PressableCard
 import org.neteinstein.bachelorpartybox.core.designsystem.components.WorldDecoration
+import org.neteinstein.bachelorpartybox.core.designsystem.components.WorldEyebrow
 import org.neteinstein.bachelorpartybox.core.designsystem.theme.BachelorPartyBoxTheme
 import org.neteinstein.bachelorpartybox.core.designsystem.theme.World
 
-/** One of the two big choices on the landing screen. */
+/** One of the two big choices on the landing screen: a night surface lit by the world's accent. */
 @Composable
 fun WorldChoiceCard(
     world: World,
-    emoji: String,
+    icon: Painter,
     eyebrow: String,
     title: String,
     body: String?,
@@ -44,42 +41,39 @@ fun WorldChoiceCard(
     modifier: Modifier = Modifier,
 ) {
     val colors = BachelorPartyBoxTheme.world(world)
-    val bob by rememberInfiniteTransition(label = "bob").animateFloat(
-        initialValue = -6f,
-        targetValue = 6f,
-        animationSpec = infiniteRepeatable(tween(if (world == World.IN_PERSON) 1800 else 1400), RepeatMode.Reverse),
-        label = "y",
-    )
-    PressableCard(onClick = onClick, modifier = modifier, shape = MaterialTheme.shapes.extraLarge, shadowElevation = 6.dp) {
-        Box(Modifier.fillMaxSize().background(colors.gradient)) {
+    val dark = BachelorPartyBoxTheme.isDark
+    PressableCard(
+        onClick = onClick,
+        modifier = modifier,
+        shape = MaterialTheme.shapes.extraLarge,
+        color = colors.nightBottom,
+        // On the dark background a shadow doesn't show: a hairline edge separates the card instead.
+        shadowElevation = if (dark) 0.dp else 6.dp,
+        border = if (dark) BorderStroke(1.dp, Color.White.copy(alpha = 0.07f)) else null,
+    ) {
+        Box(Modifier.fillMaxSize().background(colors.night)) {
             WorldDecoration(world)
             Column(Modifier.fillMaxSize().padding(24.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(
-                    emoji,
-                    style = MaterialTheme.typography.displayLarge,
-                    modifier = Modifier.graphicsLayer { translationY = bob * density },
-                )
+                Box(
+                    Modifier
+                        .size(56.dp)
+                        .background(Color.White.copy(alpha = 0.05f), CircleShape)
+                        .border(1.5.dp, Color.White.copy(alpha = 0.16f), CircleShape),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(icon, contentDescription = null, tint = colors.highlight, modifier = Modifier.size(28.dp))
+                }
                 Spacer(Modifier.weight(1f))
-                Text(
-                    eyebrow.uppercase(),
-                    style = MaterialTheme.typography.labelLarge,
-                    color = colors.onAccent.copy(alpha = 0.9f),
-                    modifier =
-                        Modifier
-                            .background(
-                                Color.White.copy(alpha = 0.2f),
-                                CircleShape,
-                            ).padding(horizontal = 10.dp, vertical = 4.dp),
-                )
+                WorldEyebrow(eyebrow, world)
                 Row(verticalAlignment = Alignment.Bottom) {
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         Text(title, style = MaterialTheme.typography.headlineLarge, color = colors.onAccent)
                         if (body != null) {
-                            Text(body, style = MaterialTheme.typography.bodyLarge, color = colors.onAccent.copy(alpha = 0.92f))
+                            Text(body, style = MaterialTheme.typography.bodyLarge, color = colors.onAccent.copy(alpha = 0.78f))
                         }
                     }
                     Box(
-                        Modifier.padding(start = 12.dp).size(52.dp).background(Color.White.copy(alpha = 0.25f), CircleShape),
+                        Modifier.padding(start = 12.dp).size(52.dp).background(colors.gradient, CircleShape),
                         contentAlignment = Alignment.Center,
                     ) {
                         Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null, tint = colors.onAccent)

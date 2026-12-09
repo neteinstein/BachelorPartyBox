@@ -100,7 +100,7 @@ fun GamePlayerContent(
             )
         }
         AnimatedVisibility(game != null && state.pageLoading && !state.error, enter = fadeIn(), exit = fadeOut()) {
-            Box(Modifier.fillMaxSize().background(colors.verticalGradient), contentAlignment = Alignment.Center) {
+            Box(Modifier.fillMaxSize().background(colors.night), contentAlignment = Alignment.Center) {
                 WorldDecoration(World.DIGITAL)
                 Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(20.dp)) {
                     val pulse by rememberInfiniteTransition(label = "pulse").animateFloat(

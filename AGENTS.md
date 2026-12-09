@@ -91,6 +91,7 @@ Things that differ from GameBox, on purpose:
 - User-visible text goes in each module's `composeResources/values/strings.xml` **and** `values-pt/strings.xml`. Never hardcode it.
 - Apostrophes: write `’` (typographic). Compose resources do **not** unescape `\'`, so it would show literally.
 - The theme is light and dark, with two worlds: `World.IN_PERSON` (coral → tangerine) and `World.DIGITAL` (indigo → teal). Take colours from `BachelorPartyBoxTheme.world(...)` / `MaterialTheme`, never literals in feature code.
+- The look is a night out, not a kids' party. The big surfaces (the start screen's cards, the section headers they grow into, the player's loading screen) are **night surfaces**: `WorldColors.night`, dark in both themes, lit by `WorldDecoration` (the accent as a corner glow, bar lights and two rings in person, a dot grid digitally). Small text and line icons on them use `WorldColors.highlight`. The bright `start → end` gradient is for buttons and small marks. No emoji or cartoon art in the chrome: the brand mark is `AppMark`.
 - Layout is edge to edge. Headers pad with `WindowInsets.safeDrawing`, and lists pad the navigation bar.
 
 ## Source content (authoritative — do not invent)
@@ -127,6 +128,8 @@ python3 scripts/extract_games.py --check        # catalog JSON matches docs/sour
 ```
 
 Play Store listing (text, graphics, screenshots, privacy policy, Play Console answers) lives in `store-listing/`; see its README. Regenerate the graphics with `store-listing/scripts/store_assets/build.sh` after a visible UI change.
+
+The app icon ("Pint & ring": a beer mug with an engagement ring bobbing in the foam) is drawn once, in `scripts/app_icon/pint_and_ring.py`. It writes the Android launcher vectors (background, foreground, monochrome), `AppMark`'s drawable and the favicon, and checks that the drawing stays inside the adaptive icon's safe zone. Then `node scripts/app_icon/render_pngs.js` renders the iOS and PWA PNGs. The Play icon and feature graphic come from `store.html`'s `iconSvg`, which holds a copy of the same drawing: update it too if the icon changes, then run the store `build.sh`.
 
 To check UI changes without a device, use the skill `.claude/skills/check-web-ui`: serve the web build and screenshot it with Playwright (`scripts/web-screenshots.js`).
 
