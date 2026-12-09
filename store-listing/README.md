@@ -72,7 +72,7 @@ Upload in this order:
 
 | # | File | Headline (en-US) | Screen |
 |---|---|---|---|
-| 1 | `01-home.png` | The send-off, sorted. | The games list (start screen) |
+| 1 | `01-home.png` | The send-off, sorted. | The start screen (In person or Digital) |
 | 2 | `02-filters.png` | Filter by place, age and group | The list with a filter chip on |
 | 3 | `03-detail.png` | Rules, step by step | A game's detail |
 | 4 | `04-settings.png` | Light or dark, English or Portuguese | Settings, dark theme |

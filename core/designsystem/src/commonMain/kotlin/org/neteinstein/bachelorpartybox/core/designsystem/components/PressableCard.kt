@@ -1,6 +1,7 @@
 package org.neteinstein.bachelorpartybox.core.designsystem.components
 
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Box
@@ -26,6 +27,7 @@ fun PressableCard(
     shape: Shape = MaterialTheme.shapes.large,
     color: Color = MaterialTheme.colorScheme.surfaceContainerLowest,
     shadowElevation: Dp = 2.dp,
+    border: BorderStroke? = null,
     content: @Composable BoxScope.() -> Unit,
 ) {
     val interaction = remember { MutableInteractionSource() }
@@ -41,6 +43,7 @@ fun PressableCard(
         shape = shape,
         color = color,
         shadowElevation = shadowElevation,
+        border = border,
         interactionSource = interaction,
     ) {
         Box(content = content)

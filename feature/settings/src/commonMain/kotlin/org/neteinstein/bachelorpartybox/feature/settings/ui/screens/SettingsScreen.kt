@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
@@ -54,6 +55,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
+import org.neteinstein.bachelorpartybox.core.designsystem.components.AppMark
 import org.neteinstein.bachelorpartybox.core.designsystem.theme.BachelorPartyBoxTheme
 import org.neteinstein.bachelorpartybox.core.model.AppLanguage
 import org.neteinstein.bachelorpartybox.core.model.ThemeMode
@@ -281,12 +283,15 @@ private fun AboutSection(versionName: String) {
     val site = stringResource(Res.string.pedrovicente_site)
     val source = stringResource(Res.string.settings_about_source, site)
     Column(Modifier.padding(16.dp)) {
-        Text(
-            text = "💍 " + stringResource(Res.string.app_name),
-            style = MaterialTheme.typography.titleMedium,
-            fontWeight = FontWeight.SemiBold,
-            color = MaterialTheme.colorScheme.onSurface,
-        )
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            AppMark(Modifier.padding(end = 8.dp).size(24.dp))
+            Text(
+                text = stringResource(Res.string.app_name),
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.onSurface,
+            )
+        }
         Spacer(Modifier.height(4.dp))
         Text(
             text = stringResource(Res.string.settings_version_format, versionName),

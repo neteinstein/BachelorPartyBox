@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -35,7 +34,7 @@ import org.neteinstein.bachelorpartybox.core.designsystem.theme.BachelorPartyBox
 import org.neteinstein.bachelorpartybox.core.designsystem.theme.World
 
 /**
- * The gradient header every section screen opens with. Draws behind the status bar (edge to edge)
+ * The night header every section screen opens with (the start screen's card, grown). Draws behind the status bar (edge to edge)
  * and pads its content below it. The top row holds the back button (when [onBack] is set), then
  * [leading] (e.g. the app's name on the start screen), and [actions] at the end.
  */
@@ -58,9 +57,10 @@ fun WorldHeader(
         modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(bottomStart = 36.dp, bottomEnd = 36.dp))
-            .background(colors.gradient),
+            .background(colors.night),
     ) {
-        decoration()
+        // matchParentSize: in a lazy list the header's height is unbounded, and a fillMaxSize canvas would get none.
+        Box(Modifier.matchParentSize()) { decoration() }
         Column(
             Modifier
                 .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal))
@@ -71,7 +71,7 @@ fun WorldHeader(
                 if (onBack != null) {
                     IconButton(
                         onClick = onBack,
-                        colors = IconButtonDefaults.iconButtonColors(containerColor = Color.White.copy(alpha = 0.22f)),
+                        colors = IconButtonDefaults.iconButtonColors(containerColor = Color.White.copy(alpha = 0.12f)),
                         modifier = Modifier.padding(end = 8.dp).size(44.dp),
                     ) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = backLabel, tint = colors.onAccent)
@@ -82,21 +82,11 @@ fun WorldHeader(
                 actions()
             }
             if (eyebrow != null) {
-                Text(
-                    eyebrow.uppercase(),
-                    style = MaterialTheme.typography.labelLarge,
-                    color = colors.onAccent.copy(alpha = 0.85f),
-                    modifier =
-                        Modifier
-                            .background(
-                                Color.White.copy(alpha = 0.18f),
-                                CircleShape,
-                            ).padding(horizontal = 10.dp, vertical = 4.dp),
-                )
+                WorldEyebrow(eyebrow, world)
             }
             Text(title, style = MaterialTheme.typography.displaySmall, color = colors.onAccent, modifier = Modifier.padding(end = 8.dp))
             if (subtitle != null) {
-                Text(subtitle, style = MaterialTheme.typography.bodyLarge, color = colors.onAccent.copy(alpha = 0.9f))
+                Text(subtitle, style = MaterialTheme.typography.bodyLarge, color = colors.onAccent.copy(alpha = 0.78f))
             }
             bottom()
         }
