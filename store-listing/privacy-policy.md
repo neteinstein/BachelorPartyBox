@@ -50,4 +50,4 @@ Changes are published in this file, in the app's repository, with a new "Last up
 
 ## Contact
 
-Questions: open an issue at <https://github.com/neteinstein/BatchelorPartyBox/issues>.
+Questions: open an issue at <https://github.com/neteinstein/BachelorPartyBox/issues>.

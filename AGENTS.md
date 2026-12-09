@@ -148,7 +148,7 @@ To check UI changes without a device, use the skill `.claude/skills/check-web-ui
 
 ## Gotchas
 
-- **Name and spelling:** the app is **Bachelor Party Box**, with package, Android application id and iOS bundle id `org.neteinstein.bachelorpartybox`. The GitHub repository is spelled `neteinstein/BatchelorPartyBox` (with a "t"). Use that spelling only where the repository itself is named (URLs, checkout folder); everywhere else it is "bachelor".
+- **Name and spelling:** the app is **Bachelor Party Box**, with package, Android application id and iOS bundle id `org.neteinstein.bachelorpartybox`. The GitHub repository is `neteinstein/BachelorPartyBox` and the site is `bachelorpartybox.pedrovicente.pt`. Both were once misspelled "batchelor" (with a "t"); that spelling is gone everywhere, so don't bring it back.
 - **AGP 9 module split:** don't add `com.android.application` to a KMP module, or the KMP plugin to `androidApp`. KMP library modules configure Android inside `kotlin { android { … } }` (namespace, SDKs, `withHostTest {}`, `androidResources.enable`).
 - **Version catalog only:** no version strings in any `build.gradle.kts`. Before bumping, check the new version supports every target (android, iosArm64, iosSimulatorArm64, wasmJs) and matches the Compose Multiplatform/lifecycle line. Koin comes in through its BOM. `composeApp` exports the BOM with `api(platform(...))` because `koin-core` is `api`. Without that, webApp fails with "Could not find io.insert-koin:koin-core:."
 - **Compose resources:** every module with resources sets `generateResClass = always` and its own `packageOfResClass`. Without that, feature modules (which get `components-resources` transitively) generate no `Res`.
