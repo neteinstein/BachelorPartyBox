@@ -31,14 +31,14 @@ store-listing/
 
 | Play Console field | File | Limit | Length (en-US / pt-PT) |
 |---|---|---|---|
-| App name | `text/<locale>/title.txt` | 30 | 25 / 25 |
-| Short description | `text/<locale>/short_description.txt` | 80 | 72 / 77 |
-| Full description | `text/<locale>/full_description.txt` | 4000 | 1455 / 1570 |
+| App name | `text/<locale>/title.txt` | 30 | 25 / 29 |
+| Short description | `text/<locale>/short_description.txt` | 80 | 78 / 79 |
+| Full description | `text/<locale>/full_description.txt` | 4000 | 2640 / 2871 |
 | Release notes ("What's new") | `text/<locale>/release_notes.txt` | 500 | 245 / 240 |
 
 Paste each file verbatim into the field for that locale. Add **pt-PT** under *Store presence →
 Main store listing → Manage translations*. The store title is "Bachelor Party Box: Games"
-("Bachelor Party Box: Jogos"); the name on the device stays "Bachelor Party Box", which Play allows.
+("Bachelor Party Box: Despedida"); the name on the device stays "Bachelor Party Box", which Play allows.
 
 The game titles in the full description are taken from the app's catalog, which comes from
 pedrovicente.pt, and so is the count of 39 games. Keep them in sync if the catalog changes.
