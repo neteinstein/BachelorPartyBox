@@ -102,8 +102,8 @@ There is no promo video. The **Video** field is optional and takes a YouTube URL
 | App or game | **App** (it is a catalogue of games to play in person, not a game itself) |
 | Category | **Entertainment** |
 | Tags | Party games, Board & party, Events |
-| Privacy policy URL | `https://github.com/neteinstein/BatchelorPartyBox/blob/main/store-listing/privacy-policy.md` (Play needs a public page: this works only while the repository is public; otherwise host the same text elsewhere) |
-| Website | `https://github.com/neteinstein/BatchelorPartyBox` |
+| Privacy policy URL | `https://github.com/neteinstein/BachelorPartyBox/blob/main/store-listing/privacy-policy.md` (Play needs a public page: this works only while the repository is public; otherwise host the same text elsewhere) |
+| Website | `https://github.com/neteinstein/BachelorPartyBox` |
 | Contact email | Required by Play. Use a dedicated address, not a personal one; it is shown publicly. |
 | Ads | **No, my app does not contain ads.** |
 | App access | All functionality available without special access (see `testing-instructions.md`) |
