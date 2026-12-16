@@ -13,6 +13,9 @@ import org.neteinstein.bachelorpartybox.core.model.DigitalSection
  *   (made by Tiago Bahia). Its title and descriptions are copied verbatim from that page (EN) and
  *   /pt/friend-apps (PT).
  * Keep them in sync with their sources (see AGENTS.md, "Source content").
+ *
+ * This is the fallback: once pedrovicente.pt's feed (RemoteDigitalCatalog.kt) lists at least one
+ * valid app, the feed's list replaces this one.
  */
 internal object DigitalGameCatalog {
     private class Entry(
@@ -54,6 +57,9 @@ internal object DigitalGameCatalog {
                     ),
             ),
         )
+
+    /** The author credited for a bundled app, used when the feed lists the same app without one. */
+    fun authorOf(id: String): String? = entries.firstOrNull { it.id == id }?.author
 
     fun games(language: AppLanguage): List<DigitalGame> =
         entries.map { e ->

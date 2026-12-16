@@ -11,6 +11,7 @@ import org.neteinstein.bachelorpartybox.core.model.DigitalSection
 import org.neteinstein.bachelorpartybox.feature.digital.data.DigitalGameRepositoryImpl
 import org.neteinstein.bachelorpartybox.feature.digital.domain.GetDigitalGameUseCase
 import org.neteinstein.bachelorpartybox.feature.digital.domain.GetDigitalGamesUseCase
+import org.neteinstein.bachelorpartybox.feature.digital.domain.RefreshDigitalGamesUseCase
 import org.neteinstein.bachelorpartybox.feature.digital.ui.screens.list.DigitalGamesViewModel
 import org.neteinstein.bachelorpartybox.feature.digital.ui.screens.player.GamePlayerViewModel
 import kotlin.test.AfterTest
@@ -24,7 +25,7 @@ import kotlin.test.assertTrue
 @OptIn(ExperimentalCoroutinesApi::class)
 class DigitalTest {
     private var language = AppLanguage.EN
-    private val repo = DigitalGameRepositoryImpl { language }
+    private val repo = DigitalGameRepositoryImpl({ language }, { error("offline") }, MemoryCache())
 
     @BeforeTest
     fun setUp() = Dispatchers.setMain(UnconfinedTestDispatcher())
@@ -71,7 +72,7 @@ class DigitalTest {
     @Test
     fun listViewModelGroupsBySectionInOrder() =
         runTest {
-            val vm = DigitalGamesViewModel(GetDigitalGamesUseCase(repo))
+            val vm = DigitalGamesViewModel(GetDigitalGamesUseCase(repo), RefreshDigitalGamesUseCase(repo))
             val s = vm.state.value
             assertFalse(s.loading)
             assertEquals(listOf(DigitalSection.GAMES, DigitalSection.HELPERS), s.sections.map { it.first })

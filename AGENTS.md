@@ -10,6 +10,12 @@ Bachelor Party Box is the bachelor-party sibling of [GameBox](https://github.com
   - **Party helpers:** **Quites** by Tiago Bahia (<https://tnbahia.github.io/quites/>, a bill splitter), taken from <https://www.pedrovicente.pt/friend-apps>.
 
   Don't add GameBox's digital games (Pensatempo and the rest) here: add only what the owner asks for.
+- **Digital apps feed:** the Digital tab's list comes from `https://www.pedrovicente.pt/bachelor-party-box/digital-games.json`, which neteinstein/neteinstein.org builds from its /my-games data (`src/pages/[showcase]/digital-games.json.ts`, logic in `src/lib/gamebox-feed.ts`). The two apps above are the **bundled fallback** (`DigitalGameCatalog.kt`).
+  - An app is in the feed only when its listing in that repo's `src/data/apps.ts` has `showIn: { 'bachelor-party-box': '<section>' }` and a `web` link. `<section>` is this app's own section id: `games` (`DigitalSection.GAMES`) or `helpers` (`DigitalSection.HELPERS`), mapped in `RemoteDigitalCatalog.kt`. Player counts come from the listing's `players`. The feed's `minAge`/`maxAge` are read but not shown. Releasing a new web app to Bachelor Party Box means only opting it in there and deploying the site. No app release is needed.
+  - The feed builder reads only `apps.ts`, not `friend-apps.ts` (where Quites lives), and Moral Hazard isn't a listing yet. Until the feed has at least one valid app, the bundled list stays.
+  - `DigitalGameRepositoryImpl` serves the newest good list: the fetched feed, else the last one cached (multiplatform-settings, key `digital_catalog_json`), else the bundled one. A feed that fails to download or parse, has a newer `version`, or has no valid app (https `playUrl`, English title and description, a known section) never replaces a good list. The list screen shows what it has, then refreshes once.
+  - The feed has no `author` field yet: an app whose id matches a bundled one keeps the bundled author (Quites: Tiago Bahia); an `author` in the feed, if the site adds one, wins.
+  - Icons: the bundled icon by id, with the feed's `iconUrl` drawn over it (`GameIcon`). An app with no bundled icon shows a play mark on the night surface until its icon loads.
 
 It ships on Android, iOS and the web (a wasm PWA), in English and Portuguese.
 
@@ -30,7 +36,7 @@ core/designsystem  Theme (light/dark, two "worlds"), fonts, motion tokens, share
 core/webview       GameWebView: expect/actual embedded browser (Android WebView, iOS WKWebView, iframe on wasm).
 feature/home       The start screen: the two choice cards (In person / Digital), with counts, and the Settings gear.
 feature/inperson   The game catalog: domain/ (repo interface, use cases), data/ (bundled JSON), ui/.
-feature/digital    The Digital tab: the web-app catalog (DigitalGameCatalog.kt, in code) and the full-screen player.
+feature/digital    The Digital tab: the web-app list (pedrovicente.pt's feed, cached; DigitalGameCatalog.kt as the fallback) and the full-screen player.
 feature/settings   Settings (gear on the start screen): theme, in-app language, About. domain/ + data/ own the
                    persisted theme and language preferences (multiplatform-settings).
 composeApp         App shell: App(), navigation, di/AppModule.kt, di/InitKoin.kt, AppLanguageProvider.
@@ -56,7 +62,7 @@ There are six, in `composeApp/.../navigation`, laid out as in GameBox: the start
 | `InPersonRoute` | `feature/inperson/ui/screens/home` | Every game, with search, the filter chips and "Surprise me" |
 | `InPersonGameRoute(id)` | `feature/inperson/ui/screens/detail` | One game: facts, materials to tick off, setup, rules, variations, original video |
 | `SettingsRoute` | `feature/settings/ui/screens` | Theme, in-app language, About |
-| `DigitalRoute` | `feature/digital/ui/screens/list` | The web apps (Moral Hazard, then Quites), by section, with author and an Open button |
+| `DigitalRoute` | `feature/digital/ui/screens/list` | The web apps (the site's feed, else Moral Hazard then Quites), by section, with author and an Open button |
 | `PlayerRoute(id)` | `feature/digital/ui/screens/player` | The helper full screen in `GameWebView`, with a close handle and an offline error state |
 
 Things that differ from GameBox, on purpose:
