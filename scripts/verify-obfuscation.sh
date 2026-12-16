@@ -18,10 +18,12 @@ readonly KEPT_CLASSES=(
 )
 
 # Generated serializers reached only through @Serializable lookups. Without the catalog's the
-# game list is empty; without the routes' navigation crashes.
+# game list is empty (and the Digital tab never takes the site's feed); without the routes' navigation crashes.
 readonly PRESENT_CLASSES=(
     "org.neteinstein.bachelorpartybox.feature.inperson.data.CatalogDto\$\$serializer"
     "org.neteinstein.bachelorpartybox.feature.inperson.data.GameDto\$\$serializer"
+    "org.neteinstein.bachelorpartybox.feature.digital.data.RemoteCatalogDto\$\$serializer"
+    "org.neteinstein.bachelorpartybox.feature.digital.data.RemoteGameDto\$\$serializer"
     "org.neteinstein.bachelorpartybox.app.ui.navigation.InPersonGameRoute\$\$serializer"
     "org.neteinstein.bachelorpartybox.app.ui.navigation.PlayerRoute\$\$serializer"
 )

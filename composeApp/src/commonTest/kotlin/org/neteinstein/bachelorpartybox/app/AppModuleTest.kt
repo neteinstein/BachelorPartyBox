@@ -18,6 +18,7 @@ import org.neteinstein.bachelorpartybox.core.model.Category
 import org.neteinstein.bachelorpartybox.core.model.InPersonGame
 import org.neteinstein.bachelorpartybox.core.model.LanguageProvider
 import org.neteinstein.bachelorpartybox.feature.digital.data.DigitalGameRepositoryImpl
+import org.neteinstein.bachelorpartybox.feature.digital.data.SettingsDigitalCatalogCache
 import org.neteinstein.bachelorpartybox.feature.digital.ui.screens.list.DigitalGamesViewModel
 import org.neteinstein.bachelorpartybox.feature.digital.ui.screens.player.GamePlayerViewModel
 import org.neteinstein.bachelorpartybox.feature.home.ui.screens.HomeViewModel
@@ -76,7 +77,15 @@ class AppModuleTest {
 
                     override suspend fun category(id: String) = null
                 }
-            val provider = PlayCountsProviderImpl(inPerson, DigitalGameRepositoryImpl { AppLanguage.EN })
+            val provider =
+                PlayCountsProviderImpl(
+                    inPerson,
+                    DigitalGameRepositoryImpl(
+                        { AppLanguage.EN },
+                        { error("offline") },
+                        SettingsDigitalCatalogCache(MapSettings()),
+                    ),
+                )
             assertEquals(39, provider.inPersonCount())
             assertEquals(2, provider.digitalCount())
         }
