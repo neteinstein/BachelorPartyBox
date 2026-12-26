@@ -20,7 +20,7 @@ turbine = "1.2.1"
 kover = "0.9.11"
 ktlintGradle = "15.0.0"
 ktlint = "1.8.0"
-compose-rules = "0.6.10"
+compose-rules = "0.7.0"
 
 android-compileSdk = "37"
 # Compose 1.13 (androidx) needs the 37.1 minor release of the Android APIs.
